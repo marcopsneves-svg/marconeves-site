@@ -4,7 +4,7 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import './ImoveisPage.css';
 
-const IMOVEIS = [
+export const IMOVEIS = [
   {
     id: 9, slug: 't1-alverca-centro', tipo: 'T1', preco: '220 000 €',
     zona: 'Alverca do Ribatejo', freguesia: 'Centro',

@@ -87,9 +87,10 @@ const SERVICOS = [
 ];
 
 const TESTEMUNHOS = [
-  { nome: 'Ana Ferreira', texto: 'O Marco vendeu a minha casa em 3 semanas. A estratégia dele é diferente — não é só colocar num portal e esperar. Recomendo sem hesitar.', local: 'Lisboa' },
-  { nome: 'João Santos', texto: 'Profissionalismo de alto nível. Tratou de toda a papelada, tirou fotografias incríveis e ainda conseguiu um preço acima do que eu esperava.', local: 'Loures' },
-  { nome: 'Maria Costa', texto: 'Confiança total desde o primeiro dia. O estudo de mercado foi revelador — percebi logo que estava em boas mãos.', local: 'Alverca' },
+  // Opiniões reais do perfil Google, transcritas sem alterações
+  { nome: 'Anabela Veloso', texto: 'Profissional de Grande Categoria! O Marco foi profissional, cuidadoso e teve sempre os nossos interesses como prioridade. Recomendo a todos.', local: 'Opinião no Google' },
+  { nome: 'Pedro dos Santos', texto: 'Excelente profissional e muito competente. O Marco de certeza que o poderá ajudar na procura ou venda do imóvel que pretende.', local: 'Opinião no Google' },
+  { nome: 'Luisa Moreira', texto: 'Ótimo profissional sempre disponível a encontrar a melhor solução para o cliente que o procura. Recomendo 100%', local: 'Opinião no Google' },
 ];
 
 export default function DossierPage() {
@@ -155,8 +156,8 @@ export default function DossierPage() {
               </a>
             </div>
             <div className="doss-hero-stats">
-              <div><strong>+100</strong><span>Imóveis vendidos</span></div>
-              <div><strong>+8</strong><span>Anos experiência</span></div>
+              <div><strong>30</strong><span>Imóveis angariados e vendidos</span></div>
+              <div><strong>5,0★</strong><span>41 opiniões no Google</span></div>
               <div><strong>24h</strong><span>Resposta garantida</span></div>
             </div>
           </div>
@@ -197,7 +198,7 @@ export default function DossierPage() {
             <div className="din-item">
               <span className="din-icon">🎯</span>
               <h3>Método Próprio</h3>
-              <p>6 pilares estratégicos desenvolvidos ao longo de +8 anos no mercado imobiliário.</p>
+              <p>6 pilares estratégicos que aplico a cada imóvel que angario.</p>
             </div>
             <div className="din-item">
               <span className="din-icon">🤝</span>
