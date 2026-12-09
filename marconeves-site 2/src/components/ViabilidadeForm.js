@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import '../components/LeadForm.css';
 import './ViabilidadeForm.css';
+import { IconMensagem, IconCheck } from './Icons';
 
 const initialState = {
   nome: '',
@@ -74,11 +75,11 @@ export default function ViabilidadeForm() {
   if (estado === 'sucesso') {
     return (
       <div className="form-sucesso">
-        <div className="sucesso-icon">✓</div>
-        <h3>Pedido de viabilidade recebido!</h3>
+        <div className="sucesso-icon"><IconCheck size={24} /></div>
+        <h3>Pedido de viabilidade recebido</h3>
         <p>
-          Já está guardado no meu sistema. Vou analisar a tua situação e entro em
-          contacto em menos de 24 horas com uma resposta honesta sobre a tua
+          Já está guardado no meu sistema. Vou analisar a sua situação e entro em
+          contacto em menos de 24 horas com uma resposta honesta sobre a sua
           capacidade de financiamento.
         </p>
         <a
@@ -87,7 +88,8 @@ export default function ViabilidadeForm() {
           rel="noopener noreferrer"
           className="btn-whatsapp"
         >
-          💬 Falar no WhatsApp agora
+          <IconMensagem size={18} />
+          Falar no WhatsApp agora
         </a>
         <button className="btn-reset" onClick={() => { setEstado('idle'); setForm(initialState); }}>
           Enviar outro pedido
@@ -98,17 +100,17 @@ export default function ViabilidadeForm() {
 
   return (
     <div className="lead-form-wrapper">
-      <h2 className="form-titulo">Pede a tua viabilidade</h2>
+      <h2 className="form-titulo">Peça a sua viabilidade</h2>
       <p className="form-subtitulo">
         Sem compromisso. Resposta honesta em menos de 24 horas — mesmo que a
-        resposta ainda não seja a que querias ouvir.
+        resposta ainda não seja a que queria ouvir.
       </p>
 
       <form onSubmit={handleSubmit} className="lead-form">
         <div className="form-row">
           <div className="form-group">
-            <label>Nome Completo *</label>
-            <input type="text" name="nome" value={form.nome} onChange={handleChange} placeholder="O teu nome" required />
+            <label>Nome completo *</label>
+            <input type="text" name="nome" value={form.nome} onChange={handleChange} placeholder="O seu nome" required />
           </div>
           <div className="form-group">
             <label>Telefone *</label>
@@ -118,33 +120,33 @@ export default function ViabilidadeForm() {
 
         <div className="form-group">
           <label>Email *</label>
-          <input type="email" name="email" value={form.email} onChange={handleChange} placeholder="o.teu@email.com" required />
+          <input type="email" name="email" value={form.email} onChange={handleChange} placeholder="o.seu@email.com" required />
         </div>
 
         <div className="form-row">
           <div className="form-group">
             <label>Rendimento líquido mensal (€)</label>
-            <input type="number" min="0" name="rendimento" value={form.rendimento} onChange={handleChange} placeholder="Ex: 1800" />
+            <input type="number" min="0" name="rendimento" value={form.rendimento} onChange={handleChange} placeholder="Ex.: 1800" />
           </div>
           <div className="form-group">
             <label>Entrada disponível (€)</label>
-            <input type="number" min="0" name="entrada" value={form.entrada} onChange={handleChange} placeholder="Ex: 15000" />
+            <input type="number" min="0" name="entrada" value={form.entrada} onChange={handleChange} placeholder="Ex.: 15000" />
           </div>
         </div>
 
         <div className="form-row">
           <div className="form-group">
             <label>Outros créditos mensais (€)</label>
-            <input type="number" min="0" name="outrosCreditos" value={form.outrosCreditos} onChange={handleChange} placeholder="Ex: 250 (ou deixa em branco)" />
+            <input type="number" min="0" name="outrosCreditos" value={form.outrosCreditos} onChange={handleChange} placeholder="Ex.: 250 (ou deixe em branco)" />
           </div>
           <div className="form-group">
             <label>Orçamento pretendido (€)</label>
-            <input type="number" min="0" name="orcamento" value={form.orcamento} onChange={handleChange} placeholder="Ex: 220000" />
+            <input type="number" min="0" name="orcamento" value={form.orcamento} onChange={handleChange} placeholder="Ex.: 220000" />
           </div>
         </div>
 
         <div className="form-group">
-          <label>Já tens alguma situação bancária definida?</label>
+          <label>Já tem alguma situação bancária definida?</label>
           <div className="pill-group">
             {['Não', 'Sim', 'Pre-aprovado', 'Aprovado'].map((op) => (
               <button
@@ -161,7 +163,7 @@ export default function ViabilidadeForm() {
 
         <div className="form-row">
           <div className="form-group">
-            <label>Tens casa para vender?</label>
+            <label>Tem casa para vender?</label>
             <div className="pill-group">
               {['Não', 'Sim'].map((op) => (
                 <button
@@ -193,13 +195,13 @@ export default function ViabilidadeForm() {
         </div>
 
         <div className="form-group">
-          <label>Zona onde procuras imóvel</label>
-          <input type="text" name="zona" value={form.zona} onChange={handleChange} placeholder="Ex: Vila Franca de Xira, Alenquer..." />
+          <label>Zona onde procura imóvel</label>
+          <input type="text" name="zona" value={form.zona} onChange={handleChange} placeholder="Ex.: Vila Franca de Xira, Alenquer" />
         </div>
 
         <div className="form-group">
           <label>Mensagem (opcional)</label>
-          <textarea name="mensagem" value={form.mensagem} onChange={handleChange} placeholder="Alguma informação adicional que queiras partilhar..." rows={4} />
+          <textarea name="mensagem" value={form.mensagem} onChange={handleChange} placeholder="Alguma informação que queira partilhar" rows={4} />
         </div>
 
         {/* Honeypot anti-spam — invisível para humanos */}
@@ -214,19 +216,19 @@ export default function ViabilidadeForm() {
         />
 
         <button type="submit" className={`btn-submit ${estado === 'loading' ? 'loading' : ''}`} disabled={estado === 'loading'}>
-          {estado === 'loading' ? <span>A enviar...</span> : <span>Pedir Viabilidade Grátis →</span>}
+          {estado === 'loading' ? <span>A enviar…</span> : <span>Pedir viabilidade grátis</span>}
         </button>
 
         {estado === 'erro' && (
           <p className="form-erro">
-            {erroMsg} Podes também ligar para{' '}
+            {erroMsg} Pode também ligar para{' '}
             <a href="tel:+351969692793">+351 969 692 793</a> ou enviar WhatsApp.
           </p>
         )}
 
         <p className="form-disclaimer">
-          Os teus dados são confidenciais, tratados apenas por mim, e usados
-          exclusivamente para a tua avaliação de crédito.
+          Os seus dados são confidenciais, tratados apenas por mim, e usados
+          exclusivamente para a sua avaliação de crédito.
         </p>
       </form>
     </div>

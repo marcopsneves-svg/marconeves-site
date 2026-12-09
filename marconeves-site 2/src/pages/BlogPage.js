@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import './BlogPage.css';
+import { IconRelogio, IconSeta, IconMensagem } from '../components/Icons';
 
 // Artigos semanais: um ficheiro .json por artigo na pasta src/artigos.
 // Para publicar um artigo novo basta carregar o ficheiro nessa pasta — não é preciso mexer neste ficheiro.
@@ -1217,38 +1218,41 @@ export default function BlogPage() {
     <div className="blog-page">
       <Navbar />
 
-      <div className="blog-hero">
+      <header className="mn-hero">
         <div className="container">
-          <span className="section-label">Conhecimento</span>
-          <h1>Blog Imobiliário</h1>
-          <p>Artigos práticos e actualizados sobre compra, venda e investimento imobiliário.</p>
+          <span className="mn-eyebrow">Conhecimento</span>
+          <h1>Blog imobiliário</h1>
+          <p className="mn-hero-lead">Artigos práticos e atualizados sobre compra, venda e investimento imobiliário.</p>
         </div>
-      </div>
+      </header>
 
       <div className="blog-body">
         <div className="container">
           <div className="artigos-grid">
-            {ARTIGOS.map(a => (
-              <Link to={`/blog/${a.slug}`} className="artigo-card" key={a.slug}>
-                <div className="artigo-card-top" style={{ background: a.cor }}>
-                  <span className="artigo-categoria">{a.categoria}</span>
-                  <span className="artigo-leitura">⏱ {a.leitura} de leitura</span>
+            {ARTIGOS.map((a, i) => (
+              <Link to={`/blog/${a.slug}`} className={`artigo-card ${i === 0 ? 'artigo-card-destaque' : ''}`} key={a.slug}>
+                <div className="artigo-meta-topo">
+                  <span className="mn-etiqueta">{a.categoria}</span>
+                  <span className="artigo-leitura"><IconRelogio size={14} />{a.leitura}</span>
                 </div>
-                <div className="artigo-card-body">
-                  <p className="artigo-data">{a.data}</p>
-                  <h2>{a.titulo}</h2>
-                  <p className="artigo-resumo">{a.resumo}</p>
-                  <span className="artigo-ler">Ler artigo →</span>
+                <h2>{a.titulo}</h2>
+                <p className="artigo-resumo">{a.resumo}</p>
+                <div className="artigo-rodape">
+                  <span className="artigo-data">{a.data}</span>
+                  <span className="artigo-ler">Ler artigo<IconSeta size={16} /></span>
                 </div>
               </Link>
             ))}
           </div>
 
           <div className="blog-cta">
-            <h3>Tem alguma dúvida sobre imobiliário?</h3>
-            <p>Fale directamente comigo — respondo a todas as questões.</p>
-            <a href="https://wa.me/351969692793?text=Olá%20Marco,%20li%20o%20seu%20blog%20e%20tenho%20uma%20questão." target="_blank" rel="noopener noreferrer">
-              💬 Perguntar no WhatsApp
+            <div>
+              <h3>Tem alguma dúvida sobre imobiliário?</h3>
+              <p>Fale diretamente comigo — respondo a todas as questões.</p>
+            </div>
+            <a className="mn-btn mn-btn-secundario" href="https://wa.me/351969692793?text=Olá%20Marco,%20li%20o%20seu%20blog%20e%20tenho%20uma%20questão." target="_blank" rel="noopener noreferrer">
+              <IconMensagem size={18} />
+              Perguntar no WhatsApp
             </a>
           </div>
         </div>

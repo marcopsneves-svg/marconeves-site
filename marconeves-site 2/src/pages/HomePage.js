@@ -4,20 +4,14 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import LeadForm from '../components/LeadForm';
 import { IMOVEIS } from './ImoveisPage';
+import CartaoImovel from '../components/CartaoImovel';
 import {
-  IconCasa, IconChave, IconCalculadora, IconContrato, IconLocal, IconCama,
-  IconBanho, IconArea, IconTelefone, IconEmail, IconMensagem, IconSeta,
-  IconDescida, Estrelas,
+  IconCasa, IconChave, IconCalculadora, IconContrato, IconTelefone, IconEmail,
+  IconMensagem, IconSeta, Estrelas,
 } from '../components/Icons';
-// HomePage.css fica importado porque outras páginas usam classes dele
-// (.container, .section-label, .btn-primary…). A página inicial usa só Home.css.
-import './HomePage.css';
 import './Home.css';
 
-// Perfil Google (nota e número de opiniões verificados em dez/2026)
-const GOOGLE_PERFIL = 'https://maps.google.com/?cid=5227939923767109054';
-const GOOGLE_NOTA = '5,0';
-const GOOGLE_OPINIOES = 41;
+import { GOOGLE_PERFIL, GOOGLE_NOTA, GOOGLE_OPINIOES, NUMEROS } from '../data/numeros';
 
 const WHATSAPP = 'https://wa.me/351969692793?text=Olá%20Marco,%20vim%20do%20seu%20site%20e%20gostaria%20de%20mais%20informações.';
 
@@ -148,41 +142,7 @@ export default function HomePage() {
           <h2 className="hm-titulo">Imóveis à venda</h2>
 
           <div className="hm-imoveis-grid">
-            {IMOVEIS_DESTAQUE.map(im => (
-              <Link to={`/imoveis/${im.slug}`} key={im.id} className="hm-imovel">
-                <div className="hm-imovel-foto">
-                  <img src={im.foto} alt={`${im.tipo} em ${im.zona}`} loading="lazy" />
-                  <span className="hm-imovel-tipo">{im.tipo}</span>
-                  {im.precoAnterior && (
-                    <span className="hm-imovel-reducao"><IconDescida size={14} />Preço reduzido</span>
-                  )}
-                </div>
-                <div className="hm-imovel-corpo">
-                  <p className="hm-imovel-zona"><IconLocal size={16} />{im.freguesia}, {im.zona}</p>
-                  <div className="hm-imovel-topo">
-                    <h3>{im.tipo} em {im.zona}</h3>
-                    <div className="hm-imovel-preco">
-                      {im.precoAnterior && <span className="hm-imovel-preco-ant">{im.precoAnterior}</span>}
-                      <span>{im.preco}</span>
-                    </div>
-                  </div>
-                  {im.destaque && <p className="hm-imovel-destaque">{im.destaque}</p>}
-                  <p className="hm-imovel-desc">{im.desc}</p>
-                  <ul className="hm-imovel-specs">
-                    <li><IconCama size={16} />{im.quartos}</li>
-                    <li><IconBanho size={16} />{im.wc}</li>
-                    <li><IconArea size={16} />{im.area}</li>
-                    {im.energia && (
-                      <li className="hm-energia">
-                        <span className={`hm-energia-ponto energia-ponto-${im.energia.toLowerCase()}`} />
-                        Energia {im.energia}
-                      </li>
-                    )}
-                  </ul>
-                  <span className="hm-imovel-cta">Ver ficha completa<IconSeta size={16} /></span>
-                </div>
-              </Link>
-            ))}
+            {IMOVEIS_DESTAQUE.map(im => <CartaoImovel key={im.id} im={im} />)}
           </div>
 
           <div className="hm-imoveis-rodape">
@@ -217,18 +177,12 @@ export default function HomePage() {
               ao fim, com transparência.
             </p>
             <dl className="hm-numeros">
-              <div>
-                <dt>Imóveis angariados e vendidos</dt>
-                <dd>30</dd>
-              </div>
-              <div>
-                <dt>No Google, com {GOOGLE_OPINIOES} opiniões</dt>
-                <dd>{GOOGLE_NOTA}</dd>
-              </div>
-              <div>
-                <dt>Para avaliar a sua casa online</dt>
-                <dd>2 min</dd>
-              </div>
+              {NUMEROS.map(n => (
+                <div key={n.texto}>
+                  <dt>{n.texto}</dt>
+                  <dd>{n.valor}</dd>
+                </div>
+              ))}
             </dl>
             <div className="hm-contactos">
               <a href="tel:+351969692793"><IconTelefone />+351 969 692 793</a>

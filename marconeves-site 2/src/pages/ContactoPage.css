@@ -1,120 +1,55 @@
-.contacto-page { min-height: 100vh; }
+/* Contacto */
 
-.contacto-hero {
-  padding: 12rem 0 5rem;
-  text-align: center;
-  background: radial-gradient(ellipse at 50% 0%, rgba(216,12,33,0.08) 0%, transparent 60%);
-  border-bottom: 1px solid rgba(216,12,33,0.1);
-}
-
-.contacto-hero .section-label { display: block; margin-bottom: 1rem; }
-
-.contacto-hero h1 {
-  font-family: var(--font-display);
-  font-size: clamp(2.2rem, 5vw, 3.5rem);
-  font-weight: 700;
-  margin-bottom: 1rem;
-}
-
-.contacto-hero p {
-  color: var(--white-muted);
-  font-size: 1rem;
-  max-width: 480px;
-  margin: 0 auto;
-}
-
-.contacto-body { padding: 6rem 0; }
+.contacto-page { background: var(--mn-fundo); min-height: 100vh; }
+.contacto-body { padding: 64px 0 96px; }
 
 .contacto-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 5rem;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 64px;
   align-items: start;
 }
 
-.contacto-info h2 {
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  margin-bottom: 2rem;
-}
+.contacto-info h2 { font-size: 28px; line-height: 1.2; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 24px; }
 
-.contacto-items {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  margin-bottom: 2.5rem;
+.contacto-items { list-style: none; display: flex; flex-direction: column; margin-bottom: 32px; }
+.contacto-items li { display: flex; align-items: center; gap: 16px; padding: 16px 0; border-top: 1px solid var(--mn-linha); }
+.contacto-items li:last-child { border-bottom: 1px solid var(--mn-linha); }
+.contacto-icone {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: var(--mn-elevado);
+  color: var(--mn-texto-2);
 }
-
-.contacto-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 1rem;
-}
-
-.ci-icon {
-  font-size: 1.3rem;
-  margin-top: 2px;
-}
-
-.contacto-item label {
-  display: block;
-  font-size: 0.7rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--red);
-  margin-bottom: 0.2rem;
-}
-
-.contacto-item a,
-.contacto-item span {
-  font-size: 0.95rem;
-  color: var(--white-muted);
-  transition: color 0.2s;
-}
-
-.contacto-item a:hover { color: var(--white); }
+.contacto-items div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.contacto-items div > span { font-size: 13px; color: var(--mn-texto-3); }
+.contacto-items a, .contacto-items strong { font-size: 15px; line-height: 22px; font-weight: 500; color: var(--mn-texto); }
+.contacto-items a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 .contacto-horario {
-  background: var(--dark-2);
-  border: 1px solid rgba(255,255,255,0.06);
-  border-radius: 4px;
-  padding: 1.5rem;
-  margin-bottom: 2rem;
+  padding: 20px;
+  margin-bottom: 24px;
+  background: var(--mn-cartao);
+  border: 1px solid var(--mn-linha);
+  border-radius: 12px;
 }
+.contacto-horario h3 { font-size: 16px; font-weight: 500; margin-bottom: 8px; }
+.contacto-horario dl div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--mn-linha); font-size: 14px; line-height: 20px; }
+.contacto-horario dl div:last-child { border-bottom: none; padding-bottom: 0; }
+.contacto-horario dt { color: var(--mn-texto-2); }
+.contacto-horario dd { margin: 0; color: var(--mn-texto); font-weight: 500; text-align: right; font-variant-numeric: tabular-nums; }
 
-.contacto-horario h3 {
-  font-size: 0.78rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--red);
-  margin-bottom: 1rem;
+.contacto-form-col .lead-form-wrapper { max-width: none; }
+
+@media (max-width: 960px) {
+  .contacto-body { padding: 48px 0 64px; }
+  .contacto-grid { grid-template-columns: minmax(0, 1fr); gap: 48px; }
 }
-
-.horario-row {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.88rem;
-  color: var(--white-muted);
-  padding: 0.4rem 0;
-  border-bottom: 1px solid rgba(255,255,255,0.04);
-}
-
-.horario-row:last-child { border-bottom: none; }
-
-.btn-wa-grande {
-  display: block;
-  background: #25D366;
-  color: #fff;
-  padding: 1rem 2rem;
-  border-radius: 2px;
-  font-weight: 600;
-  text-align: center;
-  font-size: 0.95rem;
-  transition: background 0.2s;
-}
-
-.btn-wa-grande:hover { background: #1ebe5a; }
-
-@media (max-width: 900px) {
-  .contacto-grid { grid-template-columns: 1fr; gap: 3rem; }
+@media (max-width: 640px) {
+  .contacto-info .mn-btn { width: 100%; }
 }

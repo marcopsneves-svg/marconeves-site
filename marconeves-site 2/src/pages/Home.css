@@ -1,7 +1,6 @@
 /* ==========================================================
-   Página inicial — classes com prefixo hm- para não colidir
-   com HomePage.css (usado por outras páginas).
-   Tokens --mn-* definidos em components/Navbar.css.
+   Página inicial — classes com prefixo hm-.
+   Tokens --mn-* e classes partilhadas em src/index.css.
    Redesenho com o método unslop de Damir Sokolovsky
    (@heydamir), licença CC BY 4.0.
    ========================================================== */
@@ -126,7 +125,6 @@
 .hm-selo-nota { color: var(--mn-texto); font-variant-numeric: tabular-nums; }
 .hm-selo-sep { color: var(--mn-texto-3); }
 
-.estrelas { display: inline-flex; gap: 2px; color: var(--mn-estrela); }
 
 /* ---------- Hero ---------- */
 
@@ -274,147 +272,6 @@
   margin-top: 40px;
 }
 
-.hm-imovel {
-  display: flex;
-  flex-direction: column;
-  background: var(--mn-cartao);
-  border: 1px solid var(--mn-linha);
-  border-radius: 12px;
-  overflow: hidden;
-  color: var(--mn-texto);
-  transition: border-color 150ms var(--mn-curva), background-color 150ms var(--mn-curva);
-}
-.hm-imovel:hover { border-color: var(--mn-linha-forte); background: var(--mn-cartao-hover); }
-
-.hm-imovel-foto {
-  position: relative;
-  aspect-ratio: 4 / 3;
-  background: var(--mn-elevado);
-}
-.hm-imovel-foto img { width: 100%; height: 100%; object-fit: cover; }
-
-.hm-imovel-tipo,
-.hm-imovel-reducao {
-  position: absolute;
-  top: 12px;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  height: 24px;
-  padding: 0 8px;
-  border-radius: 6px;
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 1;
-}
-.hm-imovel-tipo { left: 12px; background: var(--mn-fundo); color: var(--mn-texto); }
-.hm-imovel-reducao { right: 12px; background: var(--mn-vermelho); color: #ffffff; }
-
-.hm-imovel-corpo {
-  flex-grow: 1;
-  display: flex;
-  flex-direction: column;
-  padding: 20px;
-}
-
-.hm-imovel-zona {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  line-height: 20px;
-  color: var(--mn-texto-3);
-  margin-bottom: 8px;
-}
-
-.hm-imovel-topo {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 16px;
-}
-.hm-imovel-topo h3 { font-size: 17px; line-height: 24px; font-weight: 500; }
-
-.hm-imovel-preco {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  font-size: 20px;
-  line-height: 24px;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-.hm-imovel-preco-ant {
-  font-size: 13px;
-  line-height: 16px;
-  font-weight: 400;
-  color: var(--mn-texto-3);
-  text-decoration: line-through;
-}
-
-.hm-imovel-destaque {
-  margin-top: 12px;
-  font-size: 14px;
-  line-height: 20px;
-  font-weight: 500;
-  color: var(--mn-texto);
-}
-
-.hm-imovel-desc {
-  margin-top: 8px;
-  font-size: 14px;
-  line-height: 22px;
-  color: var(--mn-texto-2);
-}
-
-.hm-imovel-specs {
-  list-style: none;
-  margin: 20px 0 0;
-  margin-top: auto;
-  padding: 16px 0 0;
-  border-top: 1px solid var(--mn-linha);
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-  font-size: 13px;
-  line-height: 20px;
-  color: var(--mn-texto-2);
-  font-variant-numeric: tabular-nums;
-}
-/* espaço mínimo entre o texto e a linha das características */
-.hm-imovel-desc { margin-bottom: 20px; }
-.hm-imovel-specs li { display: inline-flex; align-items: center; gap: 8px; }
-.hm-imovel-specs .icone { color: var(--mn-texto-3); }
-
-.hm-energia-ponto {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--mn-texto-3);
-}
-.energia-ponto-a { background: #3fae6a; }
-.energia-ponto-b { background: #79b04f; }
-.energia-ponto-c { background: #d4b13f; }
-.energia-ponto-d { background: #e08a3c; }
-.energia-ponto-e,
-.energia-ponto-f,
-.energia-ponto-g { background: #d9534f; }
-
-.hm-imovel-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 16px;
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--mn-texto-2);
-  transition: color 150ms var(--mn-curva);
-}
-.hm-imovel-cta .icone { transition: transform 150ms var(--mn-curva); }
-.hm-imovel:hover .hm-imovel-cta { color: var(--mn-texto); }
-.hm-imovel:hover .hm-imovel-cta .icone { transform: translateX(2px); }
-
 .hm-imoveis-rodape {
   display: flex;
   flex-wrap: wrap;
@@ -542,24 +399,24 @@
   .hm-titulo { font-size: 28px; }
 
   .hm-hero { min-height: 0; padding: 112px 0 64px; }
-  .hm-hero-grid { grid-template-columns: 1fr; gap: 40px; }
+  .hm-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .hm-hero-titulo { font-size: 40px; line-height: 1.08; max-width: none; }
   .hm-hero-sub { font-size: 17px; line-height: 28px; }
   .hm-hero-ctas { margin-top: 32px; }
   .hm-hero-foto { height: auto; min-height: 0; aspect-ratio: 4 / 5; max-height: 560px; }
 
-  .hm-servicos-grid { grid-template-columns: 1fr; gap: 40px; }
+  .hm-servicos-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .hm-imoveis-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .hm-sobre-grid { grid-template-columns: 1fr; gap: 40px; }
+  .hm-sobre-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .hm-sobre-foto { max-width: 440px; }
-  .hm-testemunhos-grid { grid-template-columns: 1fr; }
+  .hm-testemunhos-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 640px) {
   .hm-hero-ctas { flex-direction: column; }
   .hm-hero-ctas .hm-btn { width: 100%; }
-  .hm-servicos-lista { grid-template-columns: 1fr; gap: 32px; }
-  .hm-imoveis-grid { grid-template-columns: 1fr; }
+  .hm-servicos-lista { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .hm-imoveis-grid { grid-template-columns: minmax(0, 1fr); }
   .hm-numeros { gap: 16px; }
   .hm-numeros dd { font-size: 28px; }
   .hm-imoveis-rodape { flex-direction: column; align-items: flex-start; }

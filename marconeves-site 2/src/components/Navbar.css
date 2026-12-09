@@ -1,28 +1,3 @@
-/* ==========================================================
-   Tokens de cor do site (usados pelo menu, rodapé, formulário
-   e página inicial). Uma só rampa azul-tinta a partir do
-   azul-marinho da marca; o vermelho RE/MAX fica para a ação
-   principal.
-   ========================================================== */
-:root {
-  --mn-fundo: #0a1628;          /* fundo da página (azul-marinho da marca) */
-  --mn-fundo-2: #08121f;        /* secções alternadas */
-  --mn-fundo-3: #060e19;        /* rodapé */
-  --mn-cartao: #0f1e33;
-  --mn-cartao-hover: #12233b;
-  --mn-elevado: #152842;        /* campos, botões secundários */
-  --mn-elevado-hover: #1b3150;
-  --mn-linha: rgba(238, 241, 246, 0.08);
-  --mn-linha-forte: rgba(238, 241, 246, 0.14);
-  --mn-texto: #eef1f6;
-  --mn-texto-2: #a9b3c4;
-  --mn-texto-3: #8792a7;
-  --mn-vermelho: #d80c21;       /* vermelho RE/MAX */
-  --mn-vermelho-escuro: #b90a1c;
-  --mn-estrela: #e3b04b;
-  --mn-curva: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
 .navbar {
   position: fixed;
   top: 0; left: 0; right: 0;

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import './LeadForm.css';
-import { IconMensagem } from './Icons';
+import { IconMensagem, IconCheck } from './Icons';
 
 // ─────────────────────────────────────────────────────────────────
 // INSTRUÇÃO: Substitui APENAS esta linha com o teu email real
@@ -91,7 +91,7 @@ export default function LeadForm({ tipo = 'avaliacao', titulo, subtitulo }) {
   if (estado === 'sucesso') {
     return (
       <div className="form-sucesso">
-        <div className="sucesso-icon">✓</div>
+        <div className="sucesso-icon"><IconCheck size={24} /></div>
         <h3>Pedido enviado</h3>
         <p>
           Recebi o seu pedido e vou entrar em contacto brevemente.<br />
@@ -220,7 +220,7 @@ export default function LeadForm({ tipo = 'avaliacao', titulo, subtitulo }) {
           {estado === 'loading' ? (
             <span>A enviar…</span>
           ) : (
-            <span>{isImovel ? 'Pedir informações' : 'Pedir avaliação gratuita'}</span>
+            <span>{isImovel ? 'Pedir informações' : tipo === 'contacto' ? 'Enviar mensagem' : 'Pedir avaliação gratuita'}</span>
           )}
         </button>
 

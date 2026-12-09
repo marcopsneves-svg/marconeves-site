@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import { IconPredio, IconCasa, IconTerreno, IconLoja, IconMensagem, IconEscola, IconSaude, IconCarrinho, IconComboio, IconArvore, IconCafe } from '../components/Icons';
 import { TAXAS_FINANCIAMENTO as T } from '../data/taxasFinanciamento';
 import { localizar, envolvente, carregarLeaflet, textoDistancia } from '../lib/avaliacaoZona';
 import './AvaliacaoPage.css';
@@ -12,11 +13,13 @@ const WHATS = '351969692793';
 const ZONAS_MARCO = ['Vila Franca de Xira', 'Loures', 'Mafra', 'Alenquer', 'Benavente', 'Arruda dos Vinhos', 'Azambuja'];
 
 const TIPOS = [
-  { id: 'apartamento', ic: '🏢', t: 'Apartamento' },
-  { id: 'moradia', ic: '🏡', t: 'Moradia' },
-  { id: 'terreno', ic: '🌾', t: 'Terreno' },
-  { id: 'loja', ic: '🏪', t: 'Loja / comercial' },
+  { id: 'apartamento', Ic: IconPredio, t: 'Apartamento' },
+  { id: 'moradia', Ic: IconCasa, t: 'Moradia' },
+  { id: 'terreno', Ic: IconTerreno, t: 'Terreno' },
+  { id: 'loja', Ic: IconLoja, t: 'Loja / comercial' },
 ];
+// Ícones das categorias da zona (lib/avaliacaoZona.js)
+const ICONES_ZONA = { escolas: IconEscola, saude: IconSaude, comercio: IconCarrinho, transportes: IconComboio, lazer: IconArvore, servicos: IconCafe };
 const ESTADOS = [
   { id: 'novo', t: 'Novo', d: 'Construído há menos de 5 anos' },
   { id: 'remodelado', t: 'Remodelado', d: 'Obras recentes, como novo' },
@@ -120,7 +123,7 @@ export default function AvaliacaoPage() {
       <header className="av-hero" ref={topo}>
         <div className="av-wrap">
           <span className="av-eyebrow">Avaliação imediata · dados oficiais do INE</span>
-          <h1>Quanto vale a sua casa <em>hoje</em>?</h1>
+          <h1>Quanto vale a sua casa hoje?</h1>
           <p>Em 2 minutos recebe três valores: venda rápida, valor de mercado e potencial máximo. São calculados com as escrituras reais da sua freguesia e não com os preços pedidos nos portais.</p>
           <ol className="av-passos-top">
             {['O imóvel', 'Os seus contactos', 'A sua avaliação'].map((t, i) => (
@@ -137,7 +140,7 @@ export default function AvaliacaoPage() {
             <div className="av-tipos" role="radiogroup" aria-label="Tipo de imóvel">
               {TIPOS.map((t) => (
                 <button type="button" key={t.id} role="radio" aria-checked={im.tipo === t.id} className={im.tipo === t.id ? 'on' : ''} onClick={() => mIm('tipo')(t.id)}>
-                  <span aria-hidden="true">{t.ic}</span>{t.t}
+                  <t.Ic size={22} />{t.t}
                 </button>
               ))}
             </div>
@@ -191,7 +194,7 @@ export default function AvaliacaoPage() {
               </>
             )}
             {erro && <p className="av-erro" role="alert">{erro}</p>}
-            <button className="av-btn" type="submit">Continuar →</button>
+            <button className="av-btn" type="submit">Continuar</button>
           </form>
         )}
 
@@ -270,7 +273,7 @@ function Resultado({ res, im, primeiroNome, resumoImovel, pos, zona, msgWa, cl }
         )}
         <div className="av-cta">
           <p><b>Um algoritmo não vê o andar, a exposição solar, a vista nem o que a sua rua tem à venda.</b> É isso que separa o valor de mercado do potencial máximo. Vou contactá-lo{cl.contacto_pref === 'WhatsApp' ? ' por WhatsApp' : cl.contacto_pref === 'Email' ? ' por email' : ''} nas próximas 24 horas para marcarmos 20 minutos no local.</p>
-          <a className="av-btn" href={`https://wa.me/${WHATS}?text=${msgWa}`} target="_blank" rel="noopener noreferrer">💬 Marcar já a visita</a>
+          <a className="av-btn" href={`https://wa.me/${WHATS}?text=${msgWa}`} target="_blank" rel="noopener noreferrer"><IconMensagem size={18} />Marcar já a visita</a>
         </div>
       </section>
 
@@ -304,7 +307,7 @@ function Mapa({ pos, zona }) {
         <div className="av-servicos">
           {zona.lista.map((c) => (
             <div key={c.id}>
-              <h3><span aria-hidden="true">{c.ic}</span> {c.t} <small>{c.total1km ? c.total1km + ' a menos de 1 km' : ''}</small></h3>
+              <h3>{ICONES_ZONA[c.id] ? React.createElement(ICONES_ZONA[c.id], { size: 16 }) : null} {c.t} <small>{c.total1km ? c.total1km + ' a menos de 1 km' : ''}</small></h3>
               {c.perto.length ? (
                 <ul>{c.perto.map((s, i) => <li key={i}><span>{s.nome}</span><small>{textoDistancia(s.m)}</small></li>)}</ul>
               ) : <p className="av-sub">Nada registado por perto.</p>}

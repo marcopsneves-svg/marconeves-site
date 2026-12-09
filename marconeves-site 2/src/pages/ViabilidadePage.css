@@ -1,108 +1,41 @@
-.viabilidade-page { min-height: 100vh; }
+/* Viabilidade de crédito */
 
-.viabilidade-hero {
-  padding: 12rem 0 6rem;
-  text-align: center;
-  background: radial-gradient(ellipse at 50% 0%, rgba(216,12,33,0.1) 0%, transparent 60%);
-  border-bottom: 1px solid rgba(216,12,33,0.1);
-}
+.viabilidade-page { background: var(--mn-fundo); min-height: 100vh; }
 
-.viabilidade-hero .section-label {
-  display: block;
-  margin-bottom: 1.2rem;
-}
-
-.viabilidade-hero h1 {
-  font-family: Montserrat, sans-serif;
-  font-size: clamp(2.2rem, 5vw, 3.5rem);
-  font-weight: 700;
-  line-height: 1.15;
-  margin-bottom: 1.2rem;
-}
-
-.viabilidade-hero p {
-  color: var(--white-muted);
-  font-size: 1.05rem;
-  max-width: 560px;
-  margin: 0 auto;
-  line-height: 1.65;
-}
-
-.viabilidade-body { padding: 6rem 0; }
+.viabilidade-body { padding: 64px 0 96px; }
 
 .viabilidade-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 5rem;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 64px;
   align-items: start;
 }
 
-.viabilidade-info h2 {
-  font-family: Montserrat, sans-serif;
-  font-size: 1.6rem;
-  margin-bottom: 2.5rem;
-}
+.viabilidade-info h2 { font-size: 28px; line-height: 1.2; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 24px; }
 
+.passos { list-style: none; display: flex; flex-direction: column; }
 .passo {
-  display: flex;
-  gap: 1.2rem;
-  margin-bottom: 2rem;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 12px;
+  padding: 20px 0;
+  border-top: 1px solid var(--mn-linha);
 }
+.passo:last-child { border-bottom: 1px solid var(--mn-linha); }
+.passo-num { font-size: 15px; font-weight: 500; color: var(--mn-texto-3); font-variant-numeric: tabular-nums; padding-top: 1px; }
+.passo h3 { font-size: 17px; line-height: 24px; font-weight: 500; margin-bottom: 4px; }
+.passo p { font-size: 15px; line-height: 24px; color: var(--mn-texto-2); }
 
-.passo-num {
-  font-family: Montserrat, sans-serif;
-  font-size: 1.8rem;
-  color: var(--red);
-  opacity: 0.4;
-  line-height: 1;
-  min-width: 40px;
+.viabilidade-contacto-direto { margin-top: 32px; }
+.viabilidade-contacto-direto p { font-size: 15px; color: var(--mn-texto-2); margin-bottom: 12px; }
+.vcd-botoes { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.viabilidade-form-col .lead-form-wrapper { max-width: none; }
+
+@media (max-width: 960px) {
+  .viabilidade-body { padding: 48px 0 64px; }
+  .viabilidade-grid { grid-template-columns: minmax(0, 1fr); gap: 48px; }
 }
-
-.passo h3 {
-  font-size: 1rem;
-  margin-bottom: 0.3rem;
-}
-
-.passo p {
-  color: var(--white-muted);
-  font-size: 0.88rem;
-  line-height: 1.6;
-}
-
-.viabilidade-contacto-direto {
-  margin-top: 3rem;
-  padding-top: 2rem;
-  border-top: 1px solid rgba(255,255,255,0.08);
-}
-
-.viabilidade-contacto-direto p {
-  color: var(--white-muted);
-  font-size: 0.88rem;
-  margin-bottom: 1rem;
-}
-
-.btn-wa-direto {
-  display: inline-block;
-  background: #25D366;
-  color: #fff;
-  padding: 0.85rem 1.8rem;
-  border-radius: 2px;
-  font-weight: 600;
-  font-size: 0.9rem;
-  transition: background 0.2s;
-  margin-bottom: 0.8rem;
-}
-
-.btn-wa-direto:hover { background: #1ebe5a; }
-
-.link-tel {
-  display: block;
-  color: var(--white-muted);
-  font-size: 0.85rem;
-  transition: color 0.2s;
-}
-.link-tel:hover { color: var(--red); }
-
-@media (max-width: 900px) {
-  .viabilidade-grid { grid-template-columns: 1fr; gap: 3rem; }
+@media (max-width: 640px) {
+  .vcd-botoes .mn-btn { width: 100%; }
 }

@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import QRCode from 'qrcode';
 import './CartaoPage.css';
+import { IconTelefone, IconEmail, IconContacto, IconCheck, IconMensagem, IconPartilhar, IconLocal, IconCasa, IconGlobo, IconInstagram, IconSetaEsquerda, Estrelas } from '../components/Icons';
+import { GOOGLE_NOTA, GOOGLE_OPINIOES } from '../data/numeros';
 
 // ── Dados de contacto e partilha ──
 const CARTAO_URL = 'https://www.marconevesimobiliario.com/cartao';
@@ -16,7 +18,7 @@ function useQrCode(texto) {
   const [src, setSrc] = useState(null);
   useEffect(() => {
     let ativo = true;
-    QRCode.toDataURL(texto, { margin: 1, width: 260, color: { dark: '#051d40', light: '#ffffff' } })
+    QRCode.toDataURL(texto, { margin: 1, width: 260, color: { dark: '#0a1628', light: '#ffffff' } })
       .then(url => { if (ativo) setSrc(url); })
       .catch(() => {});
     return () => { ativo = false; };
@@ -121,7 +123,6 @@ async function guardarContacto(setEstado) {
     setTimeout(() => setEstado('idle'), 2500);
   } catch (err) {
     setEstado('erro');
-    alert(`Não foi possível gerar o ficheiro de contacto. Podes gravar o número manualmente: ${PHONE_DISPLAY}`);
     setTimeout(() => setEstado('idle'), 1500);
   }
 }
@@ -131,45 +132,41 @@ function Calculadora() {
   const [tipo, setTipo] = useState('hab_propria');
   const [jovem, setJovem] = useState(false);
   const [resultado, setResultado] = useState(null);
-
+  const [erro, setErro] = useState('');
   const calcular = () => {
     const raw = valor.replace(/\s/g, '').replace(/\.(\d{3})/g, '$1').replace(',', '.');
     const val = parseFloat(raw);
     if (!raw || isNaN(val) || val <= 0) {
-      alert('Por favor insira um valor válido (ex: 250000).');
+      setErro('Insira um valor válido, por exemplo 250000.');
       return;
     }
+    setErro('');
     const imt = calcularIMT(val, tipo, jovem);
     const is = val * 0.008;
     setResultado({ imt, is, total: imt + is, val });
   };
-
   return (
     <div className="calc-wrapper">
-      <span className="calc-badge">Ferramenta exclusiva</span>
-      <h2 className="calc-titulo">Calculadora <span>IMT + IS</span></h2>
+      <h2 className="calc-titulo">Calculadora de IMT e Imposto do Selo</h2>
       <p className="calc-sub">Valores atualizados · OE 2026</p>
-
       <div className="calc-campo">
-        <label>Valor do Imóvel (€)</label>
+        <label>Valor do imóvel (€)</label>
         <input
           type="text"
           value={valor}
           onChange={e => setValor(e.target.value)}
-          placeholder="ex: 250000"
+          placeholder="Ex.: 250000"
           inputMode="numeric"
         />
       </div>
-
       <div className="calc-campo">
         <label>Finalidade</label>
         <select value={tipo} onChange={e => setTipo(e.target.value)}>
-          <option value="hab_propria">Habitação Própria e Permanente</option>
-          <option value="hab_secundaria">Segunda Habitação / Arrendamento</option>
+          <option value="hab_propria">Habitação própria e permanente</option>
+          <option value="hab_secundaria">Segunda habitação ou arrendamento</option>
           <option value="outro">Outro (comercial, terreno, etc.)</option>
         </select>
       </div>
-
       {tipo === 'hab_propria' && (
         <label className="calc-jovem">
           <input
@@ -180,9 +177,8 @@ function Calculadora() {
           <span>Jovem até 35 anos (1.ª habitação) — isenção até 330.539€</span>
         </label>
       )}
-
-      <button className="calc-btn" onClick={calcular}>Calcular IMT + IS</button>
-
+      {erro && <p className="calc-erro" role="alert">{erro}</p>}
+      <button type="button" className="calc-btn" onClick={calcular}>Calcular IMT e Imposto do Selo</button>
       {resultado && (
         <div className="calc-resultado">
           <div className="calc-linha">
@@ -194,31 +190,28 @@ function Calculadora() {
             <strong>{fmt(resultado.is)}</strong>
           </div>
           <div className="calc-linha total">
-            <span>Total de Impostos</span>
+            <span>Total de impostos</span>
             <strong>{fmt(resultado.total)}</strong>
           </div>
           {resultado.imt === 0 && jovem && (
-            <p className="calc-isencao">✅ Beneficia de isenção total de IMT (IMT Jovem 2026)</p>
+            <p className="calc-isencao"><IconCheck size={16} />Beneficia de isenção total de IMT (IMT Jovem 2026)</p>
           )}
-          <p className="calc-aviso">* Valores indicativos. Consulte sempre um notário ou advogado.</p>
+          <p className="calc-aviso">Valores indicativos. Consulte sempre um notário ou advogado.</p>
         </div>
       )}
     </div>
   );
 }
-
 export default function CartaoPage() {
   const [estadoContacto, setEstadoContacto] = useState('idle');
   const [linkCopiado, setLinkCopiado] = useState(false);
   const qrSrc = useQrCode(CARTAO_URL);
-
   const textoContacto = {
-    idle: '📇 Guardar Contacto',
+    idle: 'Guardar contacto',
     'a-gerar': 'A preparar…',
-    feito: '✅ Contacto guardado!',
-    erro: 'Tenta novamente',
+    feito: 'Contacto guardado',
+    erro: 'Tente novamente',
   }[estadoContacto];
-
   const partilharCartao = () => {
     if (navigator.share) {
       navigator.share({
@@ -230,54 +223,44 @@ export default function CartaoPage() {
       copiarLink();
     }
   };
-
   const copiarLink = () => {
     if (navigator.clipboard) {
       navigator.clipboard.writeText(CARTAO_URL).then(() => {
         setLinkCopiado(true);
         setTimeout(() => setLinkCopiado(false), 2000);
-      }).catch(() => window.prompt('Copia o link do cartão:', CARTAO_URL));
+      }).catch(() => window.prompt('Copie o link do cartão:', CARTAO_URL));
     } else {
-      window.prompt('Copia o link do cartão:', CARTAO_URL);
+      window.prompt('Copie o link do cartão:', CARTAO_URL);
     }
   };
-
   const mensagemAmigo = encodeURIComponent(
     'Olá! Queria recomendar-te o Marco Neves, consultor imobiliário RE/MAX na zona de Vila Franca de Xira. Aqui está o cartão dele: ' + CARTAO_URL
   );
-
   return (
     <div className="cartao-page">
       <div className="cartao-wrapper">
         <div className="cartao">
           <span className="cartao-badge">RE/MAX Grupo Vantagem</span>
-
           <div className="cartao-avatar-wrap">
             <img src="/marco-fato.jpg" alt="Marco Neves" className="cartao-avatar" />
           </div>
-
           <div className="cartao-id">
             <h1>Marco Neves</h1>
-            <p className="cartao-cargo">Consultor Imobiliário</p>
+            <p className="cartao-cargo">Consultor imobiliário</p>
             <p className="cartao-ami">RE/MAX Grupo Vantagem · AMI 7772</p>
-            <p className="cartao-zona">📍 Vila Franca de Xira e região</p>
+            <p className="cartao-zona"><IconLocal size={14} />Vila Franca de Xira e região</p>
           </div>
-
-          <p className="cartao-frase">"Confiança é o início...<br/>Resultados são o caminho"</p>
-
-          <div className="cartao-divider" />
-
+          <p className="cartao-frase">Confiança é o início… Resultados são o caminho</p>
           <div className="cartao-contactos">
             <a href={`tel:${PHONE_INTL}`} className="cartao-link">
-              <span className="cartao-link-icon">📞</span>
+              <span className="cartao-link-icon"><IconTelefone /></span>
               <div><small>Telefone</small><strong>{PHONE_DISPLAY}</strong></div>
             </a>
             <a href={`mailto:${EMAIL}`} className="cartao-link">
-              <span className="cartao-link-icon">✉️</span>
+              <span className="cartao-link-icon"><IconEmail /></span>
               <div><small>Email</small><strong>{EMAIL}</strong></div>
             </a>
           </div>
-
           <div className="cartao-ctas">
             <button
               type="button"
@@ -285,110 +268,101 @@ export default function CartaoPage() {
               onClick={() => guardarContacto(setEstadoContacto)}
               disabled={estadoContacto === 'a-gerar'}
             >
+              {estadoContacto === 'feito' ? <IconCheck size={18} /> : <IconContacto size={18} />}
               {textoContacto}
             </button>
-            <p className="cartao-guardar-hint">Sem app. Abre e guarda em segundos — a foto e o número ficam logo nos teus contactos.</p>
-
+            <p className="cartao-guardar-hint">Sem app. Abre e guarda em segundos — a foto e o número ficam logo nos seus contactos.</p>
             <a
               href={`https://wa.me/${WHATSAPP_NUMBER}?text=Olá%20Marco,%20vi%20o%20seu%20cartão%20digital%20e%20gostaria%20de%20mais%20informações.`}
               target="_blank" rel="noopener noreferrer"
               className="cartao-btn-primary"
             >
-              💬 Falar no WhatsApp
+              <IconMensagem size={18} />
+              Falar no WhatsApp
             </a>
-
             <a
               href={`https://wa.me/?text=${mensagemAmigo}`}
               target="_blank" rel="noopener noreferrer"
               className="cartao-btn-outline"
             >
-              🙂 Conhece alguém a comprar ou vender? Enviar contacto
+              <IconPartilhar size={16} />
+              Conhece alguém a comprar ou vender? Enviar contacto
             </a>
           </div>
-
           <div className="cartao-avaliacao-box">
             <span className="cartao-avaliacao-label">Avaliação do seu imóvel</span>
             <h3>Quanto vale a sua casa?</h3>
-            <p>Diga-me os dados principais. Recebo o seu pedido em segundos.</p>
+            <p>Em 2 minutos recebe três valores para o seu imóvel, calculados com as escrituras reais da sua freguesia.</p>
             <div className="cartao-avaliacao-ctas">
+              <a href="/avaliacao-gratuita" className="cartao-btn-secondary">
+                Avaliar em 2 minutos
+              </a>
               <a
                 href="https://wa.me/351969692793?text=Olá%20Marco,%20gostaria%20de%20uma%20avaliação%20gratuita%20do%20meu%20imóvel."
                 target="_blank" rel="noopener noreferrer"
-                className="cartao-btn-secondary"
+                className="cartao-btn-secondary-outline"
               >
-                Pedir Avaliação Gratuita
-              </a>
-              <a href="/avaliacao-gratuita" className="cartao-btn-secondary-outline">
-                Preencher formulário
+                Pedir por WhatsApp
               </a>
             </div>
           </div>
-
           <div className="cartao-tags">
-            {['Compra', 'Venda', 'Arrendamento', 'Lisboa', 'Arredores'].map(tag => (
+            {['Compra', 'Venda', 'Arrendamento', 'Vila Franca de Xira', 'Alverca'].map(tag => (
               <span key={tag} className="tag">{tag}</span>
             ))}
           </div>
-
           <div className="cartao-reviews-box">
             <span className="cartao-avaliacao-label">A sua experiência conta</span>
-            <div className="cartao-estrelas">★★★★★</div>
+            <div className="cartao-estrelas"><Estrelas size={16} /><span>{GOOGLE_NOTA} · {GOOGLE_OPINIOES} opiniões no Google</span></div>
             <h3>Trabalhou comigo?</h3>
             <p>Partilhe a sua experiência no Google. A sua avaliação ajuda outros clientes a conhecerem o meu trabalho.</p>
             <a href={GOOGLE_REVIEW_URL} target="_blank" rel="noopener noreferrer" className="cartao-btn-google">
-              <span className="google-g">G</span> Avaliar no Google
+              Avaliar no Google
             </a>
           </div>
-
           {/* CALCULADORA */}
           <Calculadora />
-
           <div className="cartao-acesso-rapido">
             <span className="cartao-avaliacao-label">Acesso rápido</span>
             <a href="https://www.marconevesimobiliario.com/imoveis" className="cartao-link">
-              <span className="cartao-link-icon">🏠</span>
+              <span className="cartao-link-icon"><IconCasa /></span>
               <div><small>Imóveis</small><strong>Ver imóveis disponíveis</strong></div>
             </a>
             <a href="https://www.marconevesimobiliario.com" className="cartao-link">
-              <span className="cartao-link-icon">🌐</span>
+              <span className="cartao-link-icon"><IconGlobo /></span>
               <div><small>Website</small><strong>marconevesimobiliario.com</strong></div>
             </a>
             <a href="https://instagram.com/marco_neves_real_estate" target="_blank" rel="noopener noreferrer" className="cartao-link">
-              <span className="cartao-link-icon">📷</span>
+              <span className="cartao-link-icon"><IconInstagram /></span>
               <div><small>Instagram</small><strong>@marco_neves_real_estate</strong></div>
             </a>
           </div>
-
           <div className="cartao-partilhar-box">
             <h3>Partilhar este cartão</h3>
             <p>Envie o meu cartão digital por mensagem, WhatsApp ou email.</p>
             <div className="cartao-partilhar-ctas">
               <button type="button" className="cartao-btn-white" onClick={partilharCartao}>Partilhar</button>
               <button type="button" className="cartao-btn-white" onClick={copiarLink}>
-                {linkCopiado ? 'Copiado ✓' : 'Copiar link'}
+                {linkCopiado ? 'Copiado' : 'Copiar link'}
               </button>
             </div>
           </div>
-
           <p className="cartao-footer-text">Licença AMI: 7772 · RE/MAX Grupo Vantagem</p>
         </div>
-
         <div className="cartao-qr-footer">
           <div>
             <strong>{PHONE_DISPLAY}</strong>
-            <span>WhatsApp direto</span>
+            <span>Telefone e WhatsApp</span>
           </div>
           {qrSrc && (
             <img src={qrSrc} alt="Código QR para o cartão digital de Marco Neves" width="88" height="88" />
           )}
         </div>
-
         <p className="partilha-hint">
-          Partilha este link com clientes:<br />
+          Link deste cartão<br />
           <strong>marconevesimobiliario.com/cartao</strong>
         </p>
-
-        <a href="/" className="cartao-voltar-site">← Ver site completo</a>
+        <a href="/" className="cartao-voltar-site"><IconSetaEsquerda size={14} />Ver site completo</a>
       </div>
     </div>
   );
