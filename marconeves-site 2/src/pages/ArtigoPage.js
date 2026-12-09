@@ -4,6 +4,7 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import FontePreferidaGoogle from '../components/FontePreferidaGoogle';
 import { ARTIGOS } from './BlogPage';
+import { IconCalendario, IconRelogio, IconCaneta, IconTelefone, IconMensagem, IconSeta, IconSetaEsquerda } from '../components/Icons';
 import './ArtigoPage.css';
 
 const SITE = 'https://www.marconevesimobiliario.com';
@@ -87,32 +88,43 @@ export default function ArtigoPage() {
 
   if (!artigo) {
     return (
-      <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '1rem' }}>
-        <h2>Artigo não encontrado</h2>
-        <Link to="/blog" style={{ color: 'var(--red)' }}>← Voltar ao Blog</Link>
+      <div className="artigo-page">
+        <Navbar />
+        <div className="artigo-nao-encontrado">
+          <h1>Artigo não encontrado</h1>
+          <Link to="/blog" className="mn-btn mn-btn-secundario"><IconSetaEsquerda size={16} />Voltar ao blog</Link>
+        </div>
+        <Footer mostrarFontePreferida={false} />
       </div>
     );
   }
+
+  const url = `https://www.marconevesimobiliario.com/blog/${artigo.slug}`;
+  const outros = ARTIGOS.filter(a => a.slug !== slug).slice(0, 6);
 
   return (
     <div className="artigo-page">
       <Navbar />
 
-      <div className="artigo-hero" style={{ borderBottom: `4px solid ${artigo.cor}` }}>
-        <div className="container">
-          <div className="artigo-breadcrumb">
-            <Link to="/">Início</Link> → <Link to="/blog">Blog</Link> → <span>{artigo.categoria}</span>
-          </div>
-          <span className="artigo-cat-tag" style={{ background: artigo.cor }}>{artigo.categoria}</span>
+      <header className="artigo-hero">
+        <div className="container artigo-hero-inner">
+          <nav className="artigo-breadcrumb" aria-label="Caminho">
+            <Link to="/">Início</Link>
+            <span aria-hidden="true">/</span>
+            <Link to="/blog">Blog</Link>
+            <span aria-hidden="true">/</span>
+            <span>{artigo.categoria}</span>
+          </nav>
+          <span className="mn-etiqueta">{artigo.categoria}</span>
           <h1>{artigo.titulo}</h1>
           <div className="artigo-meta">
-            <span>📅 {artigo.data}</span>
-            <span>⏱ {artigo.leitura} de leitura</span>
-            <span>✍️ Marco Neves</span>
+            <span><IconCalendario size={16} />{artigo.data}</span>
+            <span><IconRelogio size={16} />{artigo.leitura} de leitura</span>
+            <span><IconCaneta size={16} />Marco Neves</span>
           </div>
           <p className="artigo-resumo-hero">{artigo.resumo}</p>
         </div>
-      </div>
+      </header>
 
       <div className="artigo-body">
         <div className="container artigo-layout">
@@ -126,6 +138,15 @@ export default function ArtigoPage() {
             )}
             {renderConteudo(artigo.conteudo)}
 
+            <div className="artigo-share">
+              <span>Partilhe este artigo</span>
+              <div className="share-btns">
+                <a href={`https://wa.me/?text=${encodeURIComponent(artigo.titulo + ' - ' + url)}`} target="_blank" rel="noopener noreferrer"><IconMensagem size={16} />WhatsApp</a>
+                <a href={`https://www.facebook.com/sharer/sharer.php?u=${url}`} target="_blank" rel="noopener noreferrer">Facebook</a>
+                <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${url}`} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              </div>
+            </div>
+
             <div className="artigo-fonte-preferida">
               <FontePreferidaGoogle
                 variante="artigo"
@@ -137,40 +158,32 @@ export default function ArtigoPage() {
 
           <aside className="artigo-sidebar">
             <div className="sidebar-card">
-              <img src="/marco-fato.jpg" alt="Marco Neves" className="sidebar-foto" />
-              <h4>Marco Neves</h4>
-              <p>Consultor Imobiliário · RE/MAX Grupo Vantagem</p>
-              <p className="sidebar-ami">Licença AMI: 7772</p>
-              <a href="tel:+351969692793" className="sidebar-tel">📞 +351 969 692 793</a>
-              <a href="https://wa.me/351969692793?text=Olá%20Marco,%20li%20o%20seu%20artigo%20e%20gostaria%20de%20mais%20informações." target="_blank" rel="noopener noreferrer" className="sidebar-wa">
-                💬 Falar no WhatsApp
+              <div className="sc-topo">
+                <img src="/marco-fato.jpg" alt="Marco Neves" />
+                <div>
+                  <h4>Marco Neves</h4>
+                  <p>Consultor imobiliário · RE/MAX Grupo Vantagem</p>
+                  <p className="sidebar-ami">Licença AMI 7772</p>
+                </div>
+              </div>
+              <Link to="/avaliacao-gratuita" className="mn-btn mn-btn-primario">Avaliar a casa em 2 minutos</Link>
+              <a href="https://wa.me/351969692793?text=Olá%20Marco,%20li%20o%20seu%20artigo%20e%20gostaria%20de%20mais%20informações." target="_blank" rel="noopener noreferrer" className="mn-btn mn-btn-secundario">
+                <IconMensagem size={16} />Falar no WhatsApp
               </a>
-              <Link to="/avaliacao-gratuita" className="sidebar-avaliacao">
-                Avaliação Gratuita →
-              </Link>
+              <a href="tel:+351969692793" className="mn-btn mn-btn-secundario"><IconTelefone size={16} />+351 969 692 793</a>
             </div>
 
             <div className="sidebar-outros">
               <h4>Outros artigos</h4>
-              {ARTIGOS.filter(a => a.slug !== slug).map(a => (
+              {outros.map(a => (
                 <Link to={`/blog/${a.slug}`} key={a.slug} className="sidebar-artigo">
-                  <span className="sa-cat" style={{ color: a.cor }}>{a.categoria}</span>
+                  <span className="sa-cat">{a.categoria}</span>
                   <p>{a.titulo}</p>
                 </Link>
               ))}
+              <Link to="/blog" className="mn-link">Ver todos os artigos<IconSeta size={16} /></Link>
             </div>
           </aside>
-        </div>
-      </div>
-
-      <div className="artigo-share">
-        <div className="container">
-          <p>Partilhe este artigo:</p>
-          <div className="share-btns">
-            <a href={`https://www.facebook.com/sharer/sharer.php?u=https://www.marconevesimobiliario.com/blog/${artigo.slug}`} target="_blank" rel="noopener noreferrer" className="share-fb">Facebook</a>
-            <a href={`https://wa.me/?text=${encodeURIComponent(artigo.titulo + ' - https://www.marconevesimobiliario.com/blog/' + artigo.slug)}`} target="_blank" rel="noopener noreferrer" className="share-wa">WhatsApp</a>
-            <a href={`https://www.linkedin.com/sharing/share-offsite/?url=https://www.marconevesimobiliario.com/blog/${artigo.slug}`} target="_blank" rel="noopener noreferrer" className="share-li">LinkedIn</a>
-          </div>
         </div>
       </div>
 

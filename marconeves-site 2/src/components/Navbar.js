@@ -19,14 +19,15 @@ export default function Navbar() {
     <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
       <div className="navbar-inner">
         <Link to="/" className="navbar-logo">
-          <span className="logo-remax-text">RE/MAX</span>
-          <span className="logo-vantagem-text">Grupo Vantagem</span>
+          <span className="logo-nome">Marco Neves</span>
+          <span className="logo-agencia">RE/MAX Grupo Vantagem</span>
         </Link>
 
         <button
           className={`hamburger ${menuOpen ? 'open' : ''}`}
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Menu"
+          aria-expanded={menuOpen}
         >
           <span /><span /><span />
         </button>
@@ -34,13 +35,12 @@ export default function Navbar() {
         <div className={`navbar-links ${menuOpen ? 'open' : ''}`}>
           <Link to="/" className={location.pathname === '/' ? 'active' : ''}>Início</Link>
           <Link to="/imoveis" className={location.pathname.startsWith('/imoveis') ? 'active' : ''}>Imóveis</Link>
-          <Link to="/vender" className={location.pathname === '/vender' ? 'active' : ''}>Quero Vender</Link>
+          <Link to="/vender" className={location.pathname === '/vender' ? 'active' : ''}>Quero vender</Link>
           <Link to="/viabilidade-de-credito" className={location.pathname === '/viabilidade-de-credito' ? 'active' : ''}>Viabilidade</Link>
           <Link to="/blog" className={location.pathname.startsWith('/blog') ? 'active' : ''}>Blog</Link>
-          <Link to="/referencias" className={`btn-referencias ${location.pathname === '/referencias' ? 'active' : ''}`}>
-            🤝 Ganha 300€
-          </Link>
-          <Link to="/cartao" className="btn-cartao">Cartão Digital</Link>
+          <Link to="/referencias" className={location.pathname === '/referencias' ? 'active' : ''}>Ganhe 300€</Link>
+          {/* O Cartão Digital continua no rodapé; o botão principal do menu é a avaliação */}
+          <Link to="/avaliacao-gratuita" className="btn-nav-avaliacao">Avaliação gratuita</Link>
         </div>
       </div>
     </nav>

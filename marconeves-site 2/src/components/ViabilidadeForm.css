@@ -1,36 +1,24 @@
-.pill-group {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-}
+.pill-group { display: flex; flex-wrap: wrap; gap: 8px; }
 
 .pill {
-    background: var(--blue);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    color: var(--white-muted);
-    padding: 0.6rem 1rem;
-    border-radius: 999px;
-    font-size: 0.82rem;
-    font-weight: 600;
-    transition: all 0.2s;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 8px;
+  border: 1px solid var(--mn-linha-forte);
+  background: var(--mn-fundo);
+  color: var(--mn-texto-2);
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 150ms var(--mn-curva), color 150ms var(--mn-curva), border-color 150ms var(--mn-curva);
 }
-
-.pill:hover {
-    border-color: rgba(216, 12, 33, 0.5);
-    color: var(--white);
-}
-
-.pill.active {
-    background: var(--red);
-    border-color: var(--red);
-    color: var(--white);
-}
+.pill:hover { color: var(--mn-texto); border-color: rgba(238, 241, 246, 0.24); }
+.pill.active { background: var(--mn-texto); border-color: var(--mn-texto); color: var(--mn-fundo); }
 
 .hp-field {
-    position: absolute;
-    left: -9999px;
-    width: 1px;
-    height: 1px;
-    opacity: 0;
-    pointer-events: none;
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
 }

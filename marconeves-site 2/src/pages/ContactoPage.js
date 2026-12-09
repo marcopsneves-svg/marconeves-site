@@ -2,92 +2,70 @@ import React from 'react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import LeadForm from '../components/LeadForm';
+import { IconTelefone, IconEmail, IconMensagem, IconPredio } from '../components/Icons';
 import './ContactoPage.css';
+
+const WHATSAPP = 'https://wa.me/351969692793?text=Olá%20Marco,%20gostaria%20de%20mais%20informações.';
 
 export default function ContactoPage() {
   return (
     <div className="contacto-page">
       <Navbar />
 
-      <div className="contacto-hero">
+      <header className="mn-hero">
         <div className="container">
-          <span className="section-label">Estou disponível para si</span>
-          <h1>Entre em Contacto</h1>
-          <p>Respondo sempre em menos de 24 horas. Para urgências, prefere o WhatsApp.</p>
+          <span className="mn-eyebrow">Estou disponível para si</span>
+          <h1>Entre em contacto</h1>
+          <p className="mn-hero-lead">Respondo sempre em menos de 24 horas. Para urgências, prefira o WhatsApp.</p>
         </div>
-      </div>
+      </header>
 
       <div className="contacto-body">
         <div className="container contacto-grid">
-
           <div className="contacto-info">
             <h2>Informações de contacto</h2>
 
-            <div className="contacto-items">
-              <div className="contacto-item">
-                <span className="ci-icon">📞</span>
-                <div>
-                  <label>Telefone</label>
-                  <a href="tel:+351969692793">+351 969 692 793</a>
-                </div>
-              </div>
-
-              <div className="contacto-item">
-                <span className="ci-icon">✉️</span>
-                <div>
-                  <label>Email</label>
-                  <a href="mailto:marcopsneves@remax.pt">marcopsneves@remax.pt</a>
-                </div>
-              </div>
-
-              <div className="contacto-item">
-                <span className="ci-icon">💬</span>
-                <div>
-                  <label>WhatsApp</label>
-                  <a
-                    href="https://wa.me/351969692793?text=Olá%20Marco,%20gostaria%20de%20mais%20informações."
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Enviar mensagem
-                  </a>
-                </div>
-              </div>
-
-              <div className="contacto-item">
-                <span className="ci-icon">🏢</span>
-                <div>
-                  <label>Empresa</label>
-                  <span>RE/MAX · Lisboa e Arredores</span>
-                </div>
-              </div>
-            </div>
+            <ul className="contacto-items">
+              <li>
+                <span className="contacto-icone"><IconTelefone /></span>
+                <div><span>Telefone</span><a href="tel:+351969692793">+351 969 692 793</a></div>
+              </li>
+              <li>
+                <span className="contacto-icone"><IconEmail /></span>
+                <div><span>Email</span><a href="mailto:marcopsneves@remax.pt">marcopsneves@remax.pt</a></div>
+              </li>
+              <li>
+                <span className="contacto-icone"><IconMensagem /></span>
+                <div><span>WhatsApp</span><a href={WHATSAPP} target="_blank" rel="noopener noreferrer">Enviar mensagem</a></div>
+              </li>
+              <li>
+                <span className="contacto-icone"><IconPredio /></span>
+                <div><span>Agência</span><strong>RE/MAX Grupo Vantagem · Vila Franca de Xira, Alverca e arredores</strong></div>
+              </li>
+            </ul>
 
             <div className="contacto-horario">
               <h3>Horário de atendimento</h3>
-              <div className="horario-row"><span>Segunda a Sexta</span><span>09:00 – 19:00</span></div>
-              <div className="horario-row"><span>Sábado</span><span>09:00 – 13:00</span></div>
-              <div className="horario-row"><span>Domingo</span><span>Emergências via WhatsApp</span></div>
+              <dl>
+                <div><dt>Segunda a sexta</dt><dd>09:00 – 19:00</dd></div>
+                <div><dt>Sábado</dt><dd>09:00 – 13:00</dd></div>
+                <div><dt>Domingo</dt><dd>Urgências por WhatsApp</dd></div>
+              </dl>
             </div>
 
-            <a
-              href="https://wa.me/351969692793?text=Olá%20Marco,%20gostaria%20de%20mais%20informações."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-wa-grande"
-            >
-              💬 Falar no WhatsApp agora
+            <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="mn-btn mn-btn-secundario">
+              <IconMensagem size={18} />
+              Falar no WhatsApp agora
             </a>
           </div>
 
           <div className="contacto-form-col">
             <LeadForm
               tipo="contacto"
-              titulo="Envia uma mensagem"
-              subtitulo="Preenche o formulário e respondo em menos de 24 horas."
+              titulo="Envie uma mensagem"
+              subtitulo="Preencha o formulário e respondo em menos de 24 horas."
             />
           </div>
-
         </div>
       </div>
 

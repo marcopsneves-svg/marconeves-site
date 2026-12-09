@@ -1,6 +1,11 @@
 import React, { useState } from 'react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import {
+  IconPesquisa, IconCamara, IconPessoas, IconMegafone, IconEscudo, IconCartaoCredito,
+  IconMedalha, IconAlvo, IconLista, IconMensagem, IconTelefone, IconCheck, Estrelas,
+} from '../components/Icons';
+import { NUMEROS, GOOGLE_PERFIL, GOOGLE_NOTA, GOOGLE_OPINIOES } from '../data/numeros';
 import './DossierPage.css';
 
 const LEAD_EMAIL = 'marcopsneves@remax.pt';
@@ -8,10 +13,9 @@ const LEAD_EMAIL = 'marcopsneves@remax.pt';
 const SERVICOS = [
   {
     num: '01',
-    icone: '🔍',
-    titulo: 'Definição do Preço Estratégico',
-    subtitulo: 'Estudo de Mercado rigoroso e comparativo',
-    cor: '#d80c21',
+    Icone: IconPesquisa,
+    titulo: 'Definição do preço estratégico',
+    subtitulo: 'Estudo de mercado rigoroso e comparativo',
     items: [
       { label: 'Fontes', texto: 'Imóveis em venda, vendidos recentemente e dados exclusivos da base de dados RE/MAX' },
       { label: 'Objetivo', texto: 'Garantir que o seu imóvel entra no mercado com o preço certo para atrair compradores reais' },
@@ -21,25 +25,23 @@ const SERVICOS = [
   },
   {
     num: '02',
-    icone: '📸',
-    titulo: 'Plano de Marketing Personalizado',
+    Icone: IconCamara,
+    titulo: 'Plano de marketing personalizado',
     subtitulo: 'Cada imóvel é único — o plano também',
-    cor: '#0a3166',
     items: [
       { label: 'Conteúdo', texto: 'Fotografia profissional, vídeo com drone e Virtual Tour (consoante a tipologia)' },
       { label: 'Destaque', texto: 'Valorizamos os pontos fortes da sua casa para uma primeira impressão memorável' },
       { label: 'Resultado', texto: 'Mais visitas qualificadas, menos tempo no mercado' },
     ],
-    destaque: '1ª impressão decide tudo',
+    destaque: 'A primeira impressão decide',
   },
   {
     num: '03',
-    icone: '🚀',
-    titulo: 'Dinamização e Estratégia de Venda',
+    Icone: IconPessoas,
+    titulo: 'Dinamização e estratégia de venda',
     subtitulo: 'Não esperamos pelos compradores — criamos a oportunidade',
-    cor: '#d80c21',
     items: [
-      { label: 'Ações', texto: 'Organização de Open-Houses, Dia Único de Visitas e gestão de Propostas Múltiplas' },
+      { label: 'Ações', texto: 'Organização de open houses, dia único de visitas e gestão de propostas múltiplas' },
       { label: 'Vantagem', texto: 'Criamos urgência e competitividade entre os interessados' },
       { label: 'Efeito', texto: 'Mais propostas, melhores preços, negócio mais rápido' },
     ],
@@ -47,10 +49,9 @@ const SERVICOS = [
   },
   {
     num: '04',
-    icone: '📡',
-    titulo: 'Promoção Omnicanal',
-    subtitulo: 'Online & Offline — máxima exposição onde os compradores estão',
-    cor: '#0a3166',
+    Icone: IconMegafone,
+    titulo: 'Promoção online e offline',
+    subtitulo: 'Máxima exposição onde os compradores estão',
     items: [
       { label: 'Digital', texto: 'Anúncios segmentados no Google e redes sociais (Meta / Instagram)' },
       { label: 'Físico', texto: 'Distribuição de cartas e folhetos de apresentação na zona de influência' },
@@ -60,10 +61,9 @@ const SERVICOS = [
   },
   {
     num: '05',
-    icone: '🛡️',
-    titulo: 'Gestão Burocrática e Jurídica',
+    Icone: IconEscudo,
+    titulo: 'Gestão burocrática e jurídica',
     subtitulo: 'Tratamos de tudo — sem preocupações para si',
-    cor: '#d80c21',
     items: [
       { label: 'Documentação', texto: 'Verificação e obtenção de licenças, cadernetas e certificados em falta' },
       { label: 'Segurança', texto: 'Acompanhamento jurídico especializado pelo departamento RE/MAX Vantagem' },
@@ -73,10 +73,9 @@ const SERVICOS = [
   },
   {
     num: '06',
-    icone: '💳',
-    titulo: 'Facilitação de Crédito',
+    Icone: IconCartaoCredito,
+    titulo: 'Facilitação de crédito',
     subtitulo: 'Gold by MaxFinance — o negócio concretiza-se mais rápido',
-    cor: '#0a3166',
     items: [
       { label: 'Intermediação', texto: 'Apoio direto aos compradores na obtenção de financiamento bancário' },
       { label: 'Resultado', texto: 'Menos desistências por motivos financeiros e maior rapidez na escritura' },
@@ -87,9 +86,10 @@ const SERVICOS = [
 ];
 
 const TESTEMUNHOS = [
-  { nome: 'Ana Ferreira', texto: 'O Marco vendeu a minha casa em 3 semanas. A estratégia dele é diferente — não é só colocar num portal e esperar. Recomendo sem hesitar.', local: 'Lisboa' },
-  { nome: 'João Santos', texto: 'Profissionalismo de alto nível. Tratou de toda a papelada, tirou fotografias incríveis e ainda conseguiu um preço acima do que eu esperava.', local: 'Loures' },
-  { nome: 'Maria Costa', texto: 'Confiança total desde o primeiro dia. O estudo de mercado foi revelador — percebi logo que estava em boas mãos.', local: 'Alverca' },
+  // Opiniões reais do perfil Google, transcritas sem alterações
+  { nome: 'Anabela Veloso', texto: 'Profissional de Grande Categoria! O Marco foi profissional, cuidadoso e teve sempre os nossos interesses como prioridade. Recomendo a todos.', local: 'Opinião no Google' },
+  { nome: 'Pedro dos Santos', texto: 'Excelente profissional e muito competente. O Marco de certeza que o poderá ajudar na procura ou venda do imóvel que pretende.', local: 'Opinião no Google' },
+  { nome: 'Luisa Moreira', texto: 'Ótimo profissional sempre disponível a encontrar a melhor solução para o cliente que o procura. Recomendo 100%', local: 'Opinião no Google' },
 ];
 
 export default function DossierPage() {
@@ -130,54 +130,44 @@ export default function DossierPage() {
     <div className="dossier-page">
       <Navbar />
 
-      {/* ── HERO ── */}
+      {/* Topo */}
       <section className="doss-hero">
-        <div className="doss-hero-bg" />
-        <div className="doss-hero-grid container">
+        <div className="container doss-hero-grid">
           <div className="doss-hero-texto">
-            <span className="doss-label">Dossier do Vendedor</span>
-            <h1>O Caminho para<br />a Venda do<br /><em>Seu Imóvel</em></h1>
+            <span className="mn-eyebrow">Dossier do vendedor</span>
+            <h1>O caminho para a venda do seu imóvel</h1>
             <p className="doss-hero-sub">
-              Conheça o método profissional e estratégico que utilizo
-              para garantir o melhor negócio — do primeiro contacto à escritura.
+              Conheça o método profissional e estratégico que utilizo para garantir o melhor
+              negócio — do primeiro contacto à escritura.
             </p>
-            <p className="doss-lema">"Confiança é o início... Resultados são o caminho"</p>
+            <p className="doss-lema">Confiança é o início… Resultados são o caminho</p>
             <div className="doss-hero-ctas">
-              <a href="#formulario" className="doss-btn-primary">
-                Agendar Avaliação Gratuita →
-              </a>
+              <a href="#formulario" className="mn-btn mn-btn-primario">Agendar avaliação gratuita</a>
               <a
                 href="https://wa.me/351969692793?text=Olá%20Marco,%20vi%20o%20seu%20dossier%20e%20gostaria%20de%20saber%20mais."
                 target="_blank" rel="noopener noreferrer"
-                className="doss-btn-wa"
+                className="mn-btn mn-btn-secundario"
               >
-                💬 WhatsApp
+                <IconMensagem size={18} />
+                Falar no WhatsApp
               </a>
             </div>
-            <div className="doss-hero-stats">
-              <div><strong>+100</strong><span>Imóveis vendidos</span></div>
-              <div><strong>+8</strong><span>Anos experiência</span></div>
-              <div><strong>24h</strong><span>Resposta garantida</span></div>
+            <div className="mn-numeros">
+              {NUMEROS.map(n => <div key={n.texto}><strong>{n.valor}</strong><span>{n.texto}</span></div>)}
             </div>
           </div>
-          <div className="doss-hero-foto">
-            <img src="/marco-fato.jpg" alt="Marco Neves Consultor Imobiliário" />
-            <div className="doss-hero-foto-badge">
-              <span className="dhfb-remax">RE/MAX</span>
-              <span className="dhfb-nome">Marco Neves</span>
-              <span className="dhfb-cargo">Consultor Imobiliário</span>
-              <span className="dhfb-ami">AMI 7772</span>
-            </div>
-          </div>
+          <figure className="doss-hero-foto">
+            <img src="/marco-fato.jpg" alt="Marco Neves, consultor imobiliário" />
+            <figcaption>Marco Neves · Consultor RE/MAX · AMI 7772</figcaption>
+          </figure>
         </div>
-        <div className="doss-hero-scroll">↓</div>
       </section>
 
-      {/* ── INTRO ── */}
-      <section className="doss-intro">
+      {/* Introdução */}
+      <section className="doss-seccao doss-intro">
         <div className="container doss-intro-inner">
           <div className="doss-intro-texto">
-            <h2>Vender uma casa não é apenas colocar um anúncio online.</h2>
+            <h2>Vender uma casa não é apenas colocar um anúncio online</h2>
             <p>
               É uma decisão financeira das mais importantes da sua vida. Por isso, cada imóvel que
               represento recebe um plano estratégico completo — desenhado para maximizar o valor
@@ -188,143 +178,141 @@ export default function DossierPage() {
               garanto que o seu imóvel chega às pessoas certas, na hora certa, pelo preço certo.
             </p>
           </div>
-          <div className="doss-intro-numeros">
-            <div className="din-item">
-              <span className="din-icon">🏆</span>
-              <h3>Alto Padrão</h3>
-              <p>Serviço premium acessível a todos os vendedores, independentemente do tipo de imóvel.</p>
-            </div>
-            <div className="din-item">
-              <span className="din-icon">🎯</span>
-              <h3>Método Próprio</h3>
-              <p>6 pilares estratégicos desenvolvidos ao longo de +8 anos no mercado imobiliário.</p>
-            </div>
-            <div className="din-item">
-              <span className="din-icon">🤝</span>
-              <h3>Sem Surpresas</h3>
-              <p>Transparência total em cada fase do processo — do estudo de mercado à escritura.</p>
-            </div>
-          </div>
+          <ul className="doss-intro-lista">
+            <li>
+              <span className="doss-icone"><IconMedalha /></span>
+              <div>
+                <h3>Alto padrão</h3>
+                <p>Serviço premium acessível a todos os vendedores, independentemente do tipo de imóvel.</p>
+              </div>
+            </li>
+            <li>
+              <span className="doss-icone"><IconAlvo /></span>
+              <div>
+                <h3>Método próprio</h3>
+                <p>6 pilares estratégicos que aplico a cada imóvel que angario.</p>
+              </div>
+            </li>
+            <li>
+              <span className="doss-icone"><IconLista /></span>
+              <div>
+                <h3>Sem surpresas</h3>
+                <p>Transparência total em cada fase do processo — do estudo de mercado à escritura.</p>
+              </div>
+            </li>
+          </ul>
         </div>
       </section>
 
-      {/* ── MÉTODO — 6 PILARES ── */}
-      <section className="doss-metodo">
+      {/* Método — 6 pilares */}
+      <section className="doss-seccao doss-metodo">
         <div className="container">
-          <div className="doss-metodo-header">
-            <span className="doss-label">O Método</span>
-            <h2>6 Pilares para Vender<br />com Resultados</h2>
-            <p>Um processo estruturado, do início ao fim, sem nada deixado ao acaso.</p>
-          </div>
+          <span className="section-label">O método</span>
+          <h2 className="doss-titulo">6 pilares para vender com resultados</h2>
+          <p className="doss-titulo-sub">Um processo estruturado, do início ao fim, sem nada deixado ao acaso.</p>
 
-          <div className="doss-pilares">
-            {SERVICOS.map((s, i) => (
-              <div className="doss-pilar" key={i}>
-                {/* Número + seta */}
-                <div className="dp-num-col">
-                  <div className="dp-num" style={{ background: s.cor }}>{s.num}</div>
-                  {i < SERVICOS.length - 1 && <div className="dp-seta">↓</div>}
-                </div>
-
-                {/* Conteúdo */}
+          <ol className="doss-pilares">
+            {SERVICOS.map(({ num, Icone, titulo, subtitulo, items, destaque }) => (
+              <li className="doss-pilar" key={num}>
+                <span className="dp-num">{num}</span>
                 <div className="dp-card">
-                  <div className="dp-card-header">
-                    <span className="dp-icone">{s.icone}</span>
-                    <div>
-                      <h3>{s.titulo}</h3>
-                      <p className="dp-subtitulo">{s.subtitulo}</p>
+                  <div className="dp-topo">
+                    <span className="doss-icone"><Icone /></span>
+                    <div className="dp-titulos">
+                      <h3>{titulo}</h3>
+                      <p>{subtitulo}</p>
                     </div>
-                    <span className="dp-destaque-tag" style={{ borderColor: s.cor, color: s.cor }}>
-                      {s.destaque}
-                    </span>
+                    <span className="mn-etiqueta dp-destaque">{destaque}</span>
                   </div>
-
-                  <div className="dp-items">
-                    {s.items.map((item, j) => (
-                      <div className="dp-item" key={j}>
-                        <span className="dp-item-arrow" style={{ color: s.cor }}>→</span>
-                        <div>
-                          <span className="dp-item-label">{item.label}:</span>
-                          <span className="dp-item-texto"> {item.texto}</span>
-                        </div>
+                  <dl className="dp-items">
+                    {items.map(item => (
+                      <div key={item.label}>
+                        <dt>{item.label}</dt>
+                        <dd>{item.texto}</dd>
                       </div>
                     ))}
-                  </div>
+                  </dl>
                 </div>
-              </div>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
-      {/* ── CTA BANNER ── */}
-      <section className="doss-cta-banner">
+      {/* Chamada */}
+      <section className="doss-seccao doss-cta">
         <div className="container">
           <div className="dcb-inner">
-            <div className="dcb-texto">
+            <div>
               <h2>Pronto para dar o primeiro passo?</h2>
-              <p className="dcb-lema">"Confiança é o início... Resultados são o caminho"</p>
               <p>O estudo de mercado é gratuito e sem qualquer compromisso. Perceba quanto vale o seu imóvel hoje.</p>
             </div>
             <div className="dcb-ctas">
-              <a href="#formulario" className="doss-btn-primary">
-                Agendar Avaliação Gratuita →
-              </a>
+              <a href="#formulario" className="mn-btn mn-btn-primario">Agendar avaliação gratuita</a>
               <a
                 href="https://wa.me/351969692793?text=Olá%20Marco,%20gostaria%20de%20uma%20avaliação%20gratuita%20do%20meu%20imóvel."
                 target="_blank" rel="noopener noreferrer"
-                className="doss-btn-wa"
+                className="mn-btn mn-btn-secundario"
               >
-                💬 WhatsApp Direto
+                <IconMensagem size={18} />
+                Falar no WhatsApp
               </a>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ── TESTEMUNHOS ── */}
-      <section className="doss-testemunhos">
+      {/* Testemunhos */}
+      <section className="doss-seccao doss-testemunhos">
         <div className="container">
-          <span className="doss-label">Clientes</span>
-          <h2>O que dizem quem já vendeu comigo</h2>
+          <div className="doss-test-topo">
+            <div>
+              <span className="section-label">Clientes</span>
+              <h2 className="doss-titulo">O que dizem os clientes</h2>
+            </div>
+            <a href={GOOGLE_PERFIL} target="_blank" rel="noopener noreferrer" className="doss-selo">
+              <Estrelas size={14} />
+              <strong>{GOOGLE_NOTA}</strong>
+              <span>· {GOOGLE_OPINIOES} opiniões no Google</span>
+            </a>
+          </div>
           <div className="doss-test-grid">
-            {TESTEMUNHOS.map((t, i) => (
-              <div className="doss-test-card" key={i}>
-                <div className="dtc-stars">★★★★★</div>
-                <p>"{t.texto}"</p>
-                <div className="dtc-autor">
+            {TESTEMUNHOS.map(t => (
+              <figure className="doss-test-card" key={t.nome}>
+                <Estrelas size={14} />
+                <blockquote>{t.texto}</blockquote>
+                <figcaption>
                   <strong>{t.nome}</strong>
                   <span>{t.local}</span>
-                </div>
-              </div>
+                </figcaption>
+              </figure>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ── FORMULÁRIO ── */}
-      <section className="doss-form-section" id="formulario">
+      {/* Formulário */}
+      <section className="doss-seccao doss-form-section" id="formulario">
         <div className="container doss-form-grid">
           <div className="doss-form-texto">
-            <span className="doss-label">Avaliação Gratuita</span>
-            <h2>Quero vender<br />o meu imóvel</h2>
+            <span className="section-label">Avaliação gratuita</span>
+            <h2 className="doss-titulo">Quero vender o meu imóvel</h2>
             <p>
-              Preencha o formulário e entro em contacto nas próximas 24 horas
-              com um estudo de mercado personalizado para o seu imóvel.
+              Preencha o formulário e entro em contacto nas próximas 24 horas com um estudo de
+              mercado personalizado para o seu imóvel.
             </p>
-            <div className="doss-form-garantias">
-              <div>✓ Avaliação 100% gratuita e sem compromisso</div>
-              <div>✓ Resposta garantida em menos de 24 horas</div>
-              <div>✓ Sem contratos nem obrigações</div>
-              <div>✓ Especialista local em Vila Franca de Xira</div>
-            </div>
+            <ul className="doss-garantias">
+              <li><IconCheck size={16} />Avaliação 100% gratuita e sem compromisso</li>
+              <li><IconCheck size={16} />Resposta em menos de 24 horas</li>
+              <li><IconCheck size={16} />Sem contratos nem obrigações</li>
+              <li><IconCheck size={16} />Especialista local em Vila Franca de Xira</li>
+            </ul>
             <div className="doss-consultor">
               <img src="/marco-fato.jpg" alt="Marco Neves" />
               <div>
                 <strong>Marco Neves</strong>
-                <span>Consultor Imobiliário · RE/MAX</span>
-                <span>Licença AMI 7772</span>
-                <a href="tel:+351969692793">📞 +351 969 692 793</a>
+                <span>Consultor imobiliário · RE/MAX · Licença AMI 7772</span>
+                <a href="tel:+351969692793"><IconTelefone size={16} />+351 969 692 793</a>
               </div>
             </div>
           </div>
@@ -332,51 +320,52 @@ export default function DossierPage() {
           <div className="doss-form-card">
             {estado === 'sucesso' ? (
               <div className="doss-sucesso">
-                <div className="ds-icon">✓</div>
-                <h3>Pedido enviado!</h3>
+                <div className="ds-icon"><IconCheck size={24} /></div>
+                <h3>Pedido enviado</h3>
                 <p>Vou entrar em contacto nas próximas 24 horas com a avaliação do seu imóvel.</p>
                 <a
                   href="https://wa.me/351969692793?text=Olá%20Marco,%20acabei%20de%20preencher%20o%20formulário%20do%20dossier."
                   target="_blank" rel="noopener noreferrer"
-                  className="ds-wa"
+                  className="mn-btn mn-btn-primario"
                 >
-                  💬 Confirmar no WhatsApp
+                  <IconMensagem size={18} />
+                  Confirmar no WhatsApp
                 </a>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="doss-form">
-                <h3>Pedido de Avaliação Gratuita</h3>
+                <h3>Pedido de avaliação gratuita</h3>
                 <p>Respondo em menos de 24 horas.</p>
 
                 <div className="df-row">
                   <div className="df-group">
-                    <label>Nome completo *</label>
-                    <input type="text" name="nome" value={form.nome} onChange={handleChange} placeholder="O seu nome" required />
+                    <label htmlFor="df-nome">Nome completo *</label>
+                    <input id="df-nome" type="text" name="nome" value={form.nome} onChange={handleChange} placeholder="O seu nome" required />
                   </div>
                   <div className="df-group">
-                    <label>Telefone *</label>
-                    <input type="tel" name="telefone" value={form.telefone} onChange={handleChange} placeholder="+351 9XX XXX XXX" required />
+                    <label htmlFor="df-tel">Telefone *</label>
+                    <input id="df-tel" type="tel" name="telefone" value={form.telefone} onChange={handleChange} placeholder="+351 9XX XXX XXX" required />
                   </div>
                 </div>
                 <div className="df-group">
-                  <label>Email *</label>
-                  <input type="email" name="email" value={form.email} onChange={handleChange} placeholder="o.seu@email.com" required />
+                  <label htmlFor="df-email">Email *</label>
+                  <input id="df-email" type="email" name="email" value={form.email} onChange={handleChange} placeholder="o.seu@email.com" required />
                 </div>
                 <div className="df-group">
-                  <label>Morada / Zona do imóvel *</label>
-                  <input type="text" name="morada" value={form.morada} onChange={handleChange} placeholder="Ex: Alverca, Vila Franca de Xira..." required />
+                  <label htmlFor="df-morada">Morada ou zona do imóvel *</label>
+                  <input id="df-morada" type="text" name="morada" value={form.morada} onChange={handleChange} placeholder="Ex.: Alverca, Vila Franca de Xira" required />
                 </div>
                 <div className="df-group">
-                  <label>Mensagem (opcional)</label>
-                  <textarea name="mensagem" value={form.mensagem} onChange={handleChange} rows={3} placeholder="Tipologia, área aproximada, situação actual..." />
+                  <label htmlFor="df-msg">Mensagem (opcional)</label>
+                  <textarea id="df-msg" name="mensagem" value={form.mensagem} onChange={handleChange} rows={3} placeholder="Tipologia, área aproximada, situação atual" />
                 </div>
 
-                <button type="submit" className={`df-btn ${estado === 'loading' ? 'loading' : ''}`} disabled={estado === 'loading'}>
-                  {estado === 'loading' ? 'A enviar...' : '🏠 Quero Vender o Meu Imóvel →'}
+                <button type="submit" className="mn-btn mn-btn-primario df-btn" disabled={estado === 'loading'}>
+                  {estado === 'loading' ? 'A enviar…' : 'Quero vender o meu imóvel'}
                 </button>
 
-                {estado === 'erro' && <p className="df-erro">Erro ao enviar. Liga: <a href="tel:+351969692793">+351 969 692 793</a></p>}
-                <p className="df-disclaimer">Dados confidenciais. Usado apenas para contacto.</p>
+                {estado === 'erro' && <p className="df-erro">Erro ao enviar. Ligue para <a href="tel:+351969692793">+351 969 692 793</a></p>}
+                <p className="df-disclaimer">Dados confidenciais, usados apenas para contacto.</p>
               </form>
             )}
           </div>

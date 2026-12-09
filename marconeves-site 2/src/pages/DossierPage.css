@@ -1,728 +1,294 @@
-.dossier-page { min-height: 100vh; background: var(--dark); }
+/* Quero vender — dossier do vendedor */
 
-/* ── LABEL GLOBAL ── */
-.doss-label {
-  display: inline-block;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--red);
-  margin-bottom: 0.9rem;
-}
+.dossier-page { background: var(--mn-fundo); color: var(--mn-texto); min-height: 100vh; }
 
-/* ══════════════════════════════
-   HERO
-══════════════════════════════ */
-.doss-hero {
-  position: relative;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-}
+.doss-seccao { padding: 96px 0; border-top: 1px solid var(--mn-linha); }
+.doss-intro, .doss-testemunhos { background: var(--mn-fundo-2); }
 
-.doss-hero-bg {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, var(--dark) 0%, var(--blue) 55%, var(--dark) 100%);
-  z-index: 0;
-}
-
-.doss-hero-bg::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(216,12,33,0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(216,12,33,0.05) 1px, transparent 1px);
-  background-size: 64px 64px;
-}
-
-.doss-hero-grid {
-  position: relative;
-  z-index: 2;
-  display: grid;
-  grid-template-columns: 1fr 420px;
-  gap: 4rem;
-  align-items: center;
-  padding-top: 7rem;
-  padding-bottom: 4rem;
-}
-
-.doss-hero-texto { display: flex; flex-direction: column; gap: 0; }
-
-.doss-hero-texto h1 {
-  font-family: 'Montserrat', sans-serif;
-  font-size: clamp(2.6rem, 5vw, 4.2rem);
-  font-weight: 800;
-  text-transform: uppercase;
-  line-height: 1.05;
+.doss-titulo {
+  font-size: 36px;
+  line-height: 1.15;
+  font-weight: 500;
   letter-spacing: -0.02em;
-  margin-bottom: 1.2rem;
-  animation: fadeUp 0.7s ease both;
+}
+.doss-titulo-sub { margin-top: 12px; font-size: 16px; line-height: 26px; color: var(--mn-texto-2); max-width: 40rem; }
+
+.doss-icone {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: var(--mn-elevado);
+  color: var(--mn-texto-2);
 }
 
-.doss-hero-texto h1 em {
-  font-style: italic;
-  color: var(--red);
-  font-family: 'Pacifico', cursive;
-  text-transform: none;
-  font-size: 0.82em;
-  display: block;
+/* ---------- Topo ---------- */
+.doss-hero { padding: 120px 0 80px; }
+.doss-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 64px;
+  align-items: center;
 }
-
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+.doss-hero h1 {
+  font-size: 56px;
+  line-height: 1.04;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  max-width: 14ch;
 }
-
-.doss-hero-sub {
-  font-size: 1rem;
-  color: var(--white-muted);
-  line-height: 1.75;
-  max-width: 520px;
-  margin-bottom: 1.4rem;
-  animation: fadeUp 0.7s 0.1s ease both;
-}
-
+.doss-hero-sub { margin-top: 24px; max-width: 36rem; font-size: 18px; line-height: 30px; color: var(--mn-texto-2); }
 .doss-lema {
-  font-family: 'Pacifico', cursive;
-  font-size: 1.1rem;
-  color: rgba(255,255,255,0.5);
-  margin-bottom: 2rem;
-  animation: fadeUp 0.7s 0.15s ease both;
+  margin-top: 24px;
+  padding-left: 16px;
+  border-left: 2px solid var(--mn-vermelho);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+  color: var(--mn-texto);
 }
+.doss-hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 
-.doss-hero-ctas {
-  display: flex;
-  gap: 1rem;
-  flex-wrap: wrap;
-  margin-bottom: 2.5rem;
-  animation: fadeUp 0.7s 0.2s ease both;
-}
-
-.doss-btn-primary {
-  display: inline-block;
-  background: var(--red);
-  color: var(--white);
-  padding: 0.95rem 2rem;
-  border-radius: 4px;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 0.88rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  text-decoration: none;
-  transition: all 0.2s;
-}
-
-.doss-btn-primary:hover {
-  background: var(--red-light);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(216,12,33,0.3);
-}
-
-.doss-btn-wa {
-  display: inline-block;
-  background: #25D366;
-  color: #fff;
-  padding: 0.95rem 1.8rem;
-  border-radius: 4px;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 0.88rem;
-  font-weight: 700;
-  text-decoration: none;
-  transition: all 0.2s;
-}
-
-.doss-btn-wa:hover { background: #1ebe5a; transform: translateY(-2px); }
-
-.doss-hero-stats {
-  display: flex;
-  gap: 2.5rem;
-  animation: fadeUp 0.7s 0.25s ease both;
-  border-top: 1px solid rgba(255,255,255,0.08);
-  padding-top: 2rem;
-}
-
-.doss-hero-stats div { display: flex; flex-direction: column; gap: 0.15rem; }
-.doss-hero-stats strong { font-family: 'Montserrat', sans-serif; font-size: 1.8rem; font-weight: 800; color: var(--red); }
-.doss-hero-stats span { font-size: 0.7rem; color: var(--white-muted); letter-spacing: 0.08em; text-transform: uppercase; }
-
-/* Foto hero */
 .doss-hero-foto {
   position: relative;
-  animation: fadeUp 0.7s 0.3s ease both;
+  margin: 0;
+  aspect-ratio: 4 / 5;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #c9cbcf;
 }
-
-.doss-hero-foto img {
-  width: 100%;
-  border-radius: 12px;
-  object-fit: cover;
-  aspect-ratio: 3/4;
-  object-position: top;
-  filter: brightness(0.9);
-  box-shadow: 0 32px 80px rgba(0,0,0,0.5);
-  border: 2px solid rgba(216,12,33,0.2);
-}
-
-.doss-hero-foto-badge {
+.doss-hero-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
+.doss-hero-foto figcaption {
   position: absolute;
-  bottom: -1.5rem;
-  left: -1.5rem;
-  background: var(--blue);
-  border: 1px solid rgba(216,12,33,0.3);
-  border-left: 4px solid var(--red);
+  left: 16px;
+  bottom: 16px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 12px;
   border-radius: 8px;
-  padding: 1rem 1.3rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  background: var(--mn-fundo);
+  border: 1px solid var(--mn-linha-forte);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--mn-texto-2);
 }
 
-.dhfb-remax { font-size: 0.62rem; font-weight: 800; color: var(--red); letter-spacing: 0.15em; text-transform: uppercase; }
-.dhfb-nome { font-family: 'Montserrat', sans-serif; font-size: 1rem; font-weight: 800; color: var(--white); }
-.dhfb-cargo { font-size: 0.72rem; color: var(--white-muted); }
-.dhfb-ami { font-size: 0.62rem; color: rgba(168,180,196,0.4); margin-top: 0.1rem; }
-
-.doss-hero-scroll {
-  position: absolute;
-  bottom: 2rem;
-  left: 50%;
-  transform: translateX(-50%);
-  color: var(--red);
-  font-size: 1.4rem;
-  animation: bounce 2s ease infinite;
-  z-index: 3;
-}
-
-@keyframes bounce {
-  0%, 100% { transform: translateX(-50%) translateY(0); }
-  50% { transform: translateX(-50%) translateY(8px); }
-}
-
-/* ══════════════════════════════
-   INTRO
-══════════════════════════════ */
-.doss-intro {
-  padding: 7rem 0;
-  background: var(--dark-2);
-  border-top: 3px solid var(--red);
-}
-
+/* ---------- Introdução ---------- */
 .doss-intro-inner {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 5rem;
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 64px;
+  align-items: start;
 }
+.doss-intro-texto h2 { font-size: 32px; line-height: 1.2; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 20px; }
+.doss-intro-texto p { font-size: 16px; line-height: 26px; color: var(--mn-texto-2); margin-bottom: 16px; }
 
-.doss-intro-texto h2 {
-  font-family: 'Montserrat', sans-serif;
-  font-size: clamp(1.4rem, 2.5vw, 1.9rem);
-  font-weight: 800;
-  text-transform: uppercase;
-  line-height: 1.2;
-  margin-bottom: 1.5rem;
-  color: var(--white);
-}
-
-.doss-intro-texto p {
-  font-size: 0.92rem;
-  color: var(--white-muted);
-  line-height: 1.8;
-  margin-bottom: 1rem;
-}
-
-.doss-intro-numeros {
+.doss-intro-lista { list-style: none; display: flex; flex-direction: column; }
+.doss-intro-lista li {
   display: flex;
-  flex-direction: column;
-  gap: 1.2rem;
+  gap: 16px;
+  padding: 24px 0;
+  border-top: 1px solid var(--mn-linha-forte);
 }
+.doss-intro-lista li:last-child { border-bottom: 1px solid var(--mn-linha-forte); }
+.doss-intro-lista h3 { font-size: 17px; line-height: 24px; font-weight: 500; margin-bottom: 4px; }
+.doss-intro-lista p { font-size: 15px; line-height: 24px; color: var(--mn-texto-2); }
 
-.din-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 1rem;
-  background: var(--dark-3);
-  border: 1px solid rgba(255,255,255,0.06);
-  border-left: 3px solid var(--red);
-  border-radius: 8px;
-  padding: 1.3rem;
-  transition: transform 0.2s;
-}
-
-.din-item:hover { transform: translateX(4px); }
-
-.din-icon { font-size: 1.6rem; flex-shrink: 0; }
-
-.din-item h3 {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 0.88rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  margin-bottom: 0.3rem;
-  color: var(--white);
-}
-
-.din-item p { font-size: 0.82rem; color: var(--white-muted); line-height: 1.55; }
-
-/* ══════════════════════════════
-   MÉTODO — 6 PILARES
-══════════════════════════════ */
-.doss-metodo { padding: 7rem 0; background: var(--dark); }
-
-.doss-metodo-header {
-  text-align: center;
-  margin-bottom: 4rem;
-}
-
-.doss-metodo-header h2 {
-  font-family: 'Montserrat', sans-serif;
-  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
-  font-weight: 800;
-  text-transform: uppercase;
-  line-height: 1.15;
-  margin-bottom: 0.8rem;
-}
-
-.doss-metodo-header p { color: var(--white-muted); font-size: 0.95rem; }
-
-/* Pilares */
+/* ---------- Pilares ---------- */
 .doss-pilares {
+  list-style: none;
+  margin-top: 48px;
   display: flex;
   flex-direction: column;
-  gap: 0;
-  max-width: 900px;
-  margin: 0 auto;
+  gap: 16px;
 }
-
 .doss-pilar {
   display: grid;
-  grid-template-columns: 72px 1fr;
-  gap: 1.5rem;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 16px;
   align-items: start;
 }
+.dp-num {
+  padding-top: 26px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--mn-texto-3);
+  font-variant-numeric: tabular-nums;
+}
+.dp-card {
+  background: var(--mn-cartao);
+  border: 1px solid var(--mn-linha);
+  border-radius: 12px;
+  padding: 24px;
+}
+.dp-topo { display: flex; align-items: flex-start; gap: 16px; }
+.dp-titulos { flex-grow: 1; min-width: 0; }
+.dp-titulos h3 { font-size: 18px; line-height: 24px; font-weight: 500; }
+.dp-titulos p { margin-top: 4px; font-size: 14px; line-height: 20px; color: var(--mn-texto-2); }
+.dp-destaque { flex-shrink: 0; margin-top: 2px; }
 
-/* Coluna esquerda — número + seta */
-.dp-num-col {
+.dp-items { margin: 20px 0 0; padding-left: 56px; display: flex; flex-direction: column; gap: 8px; }
+.dp-items div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; font-size: 15px; line-height: 24px; }
+.dp-items dt { color: var(--mn-texto-3); }
+.dp-items dd { margin: 0; color: var(--mn-texto-2); }
+
+/* ---------- Chamada ---------- */
+.dcb-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 32px;
+  padding: 40px;
+  background: var(--mn-cartao);
+  border: 1px solid var(--mn-linha);
+  border-radius: 16px;
+}
+.dcb-inner h2 { font-size: 28px; line-height: 1.2; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 8px; }
+.dcb-inner p { font-size: 16px; line-height: 26px; color: var(--mn-texto-2); max-width: 36rem; }
+.dcb-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* ---------- Testemunhos ---------- */
+.doss-test-topo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+.doss-selo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--mn-linha-forte);
+  border-radius: 8px;
+  font-size: 14px;
+  color: var(--mn-texto-2);
+  transition: border-color 150ms var(--mn-curva), color 150ms var(--mn-curva);
+}
+.doss-selo strong { font-weight: 500; color: var(--mn-texto); }
+.doss-selo:hover { border-color: var(--mn-texto-3); color: var(--mn-texto); }
+
+.doss-test-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.doss-test-card {
+  margin: 0;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 0;
+  gap: 16px;
+  padding: 24px;
+  background: var(--mn-cartao);
+  border: 1px solid var(--mn-linha);
+  border-radius: 12px;
 }
+.doss-test-card blockquote { margin: 0; flex-grow: 1; font-size: 15px; line-height: 24px; color: var(--mn-texto); }
+.doss-test-card figcaption { display: flex; flex-direction: column; gap: 2px; }
+.doss-test-card strong { font-size: 14px; font-weight: 500; }
+.doss-test-card figcaption span { font-size: 13px; color: var(--mn-texto-3); }
 
-.dp-num {
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 0.85rem;
-  font-weight: 800;
-  color: var(--white);
-  flex-shrink: 0;
-  position: relative;
-  z-index: 1;
-}
-
-.dp-seta {
-  font-size: 1.5rem;
-  color: rgba(216,12,33,0.3);
-  line-height: 1;
-  padding: 0.3rem 0;
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 40px;
-}
-
-/* Card do pilar */
-.dp-card {
-  background: var(--dark-2);
-  border: 1px solid rgba(255,255,255,0.06);
-  border-radius: 10px;
-  padding: 1.8rem;
-  margin-bottom: 1.5rem;
-  transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.dp-card:hover {
-  transform: translateX(4px);
-  box-shadow: 0 8px 32px rgba(0,0,0,0.25);
-}
-
-.dp-card-header {
-  display: flex;
-  align-items: flex-start;
-  gap: 1.2rem;
-  margin-bottom: 1.3rem;
-  flex-wrap: wrap;
-}
-
-.dp-icone { font-size: 2rem; flex-shrink: 0; margin-top: 2px; }
-
-.dp-card-header > div { flex: 1; min-width: 180px; }
-
-.dp-card-header h3 {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 1rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--white);
-  margin-bottom: 0.25rem;
-}
-
-.dp-subtitulo { font-size: 0.82rem; color: var(--white-muted); font-style: italic; }
-
-.dp-destaque-tag {
-  display: inline-block;
-  border: 1px solid;
-  border-radius: 20px;
-  padding: 0.25rem 0.9rem;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  align-self: center;
-  background: rgba(255,255,255,0.08);
-  color: var(--white) !important;
-  border-color: rgba(255,255,255,0.25) !important;
-}
-
-/* Items do pilar */
-.dp-items { display: flex; flex-direction: column; gap: 0.7rem; }
-
-.dp-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.7rem;
-  font-size: 0.86rem;
-  line-height: 1.6;
-}
-
-.dp-item-arrow {
-  font-size: 1rem;
-  font-weight: 700;
-  flex-shrink: 0;
-  margin-top: 1px;
-}
-
-.dp-item-label {
-  font-weight: 700;
-  color: var(--white);
-}
-
-.dp-item-texto { color: var(--white-muted); }
-
-/* ══════════════════════════════
-   CTA BANNER
-══════════════════════════════ */
-.doss-cta-banner {
-  padding: 5rem 2rem;
-  background: var(--red);
-}
-
-.dcb-inner {
-  max-width: 1200px;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 3rem;
-  flex-wrap: wrap;
-}
-
-.dcb-texto h2 {
-  font-family: 'Montserrat', sans-serif;
-  font-size: clamp(1.4rem, 2.5vw, 2rem);
-  font-weight: 800;
-  text-transform: uppercase;
-  margin-bottom: 0.5rem;
-}
-
-.dcb-lema {
-  font-family: 'Pacifico', cursive;
-  font-size: 1rem;
-  color: rgba(255,255,255,0.75);
-  margin-bottom: 0.5rem;
-}
-
-.dcb-texto p { font-size: 0.9rem; color: rgba(255,255,255,0.85); }
-
-.dcb-ctas { display: flex; gap: 1rem; flex-wrap: wrap; flex-shrink: 0; }
-
-.dcb-ctas .doss-btn-primary {
-  background: var(--white);
-  color: var(--red);
-}
-
-.dcb-ctas .doss-btn-primary:hover {
-  background: rgba(255,255,255,0.9);
-  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
-}
-
-/* ══════════════════════════════
-   TESTEMUNHOS
-══════════════════════════════ */
-.doss-testemunhos {
-  padding: 7rem 0;
-  background: var(--dark-2);
-}
-
-.doss-testemunhos h2 {
-  font-family: 'Montserrat', sans-serif;
-  font-size: clamp(1.5rem, 2.5vw, 2.2rem);
-  font-weight: 800;
-  text-transform: uppercase;
-  margin-bottom: 3rem;
-}
-
-.doss-test-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.5rem;
-}
-
-.doss-test-card {
-  background: var(--dark-3);
-  border: 1px solid rgba(255,255,255,0.06);
-  border-top: 3px solid var(--red);
-  border-radius: 8px;
-  padding: 2rem;
-  transition: transform 0.2s;
-}
-
-.doss-test-card:hover { transform: translateY(-4px); }
-
-.dtc-stars { color: #f5a623; letter-spacing: 2px; margin-bottom: 1rem; font-size: 0.9rem; }
-
-.doss-test-card p {
-  font-size: 0.88rem;
-  color: var(--white-muted);
-  line-height: 1.75;
-  font-style: italic;
-  margin-bottom: 1.5rem;
-}
-
-.dtc-autor { display: flex; flex-direction: column; gap: 0.15rem; }
-.dtc-autor strong { font-size: 0.88rem; font-weight: 700; color: var(--white); }
-.dtc-autor span { font-size: 0.75rem; color: var(--white-muted); }
-
-/* ══════════════════════════════
-   FORMULÁRIO
-══════════════════════════════ */
-.doss-form-section { padding: 7rem 0; background: var(--dark); }
-
+/* ---------- Formulário ---------- */
 .doss-form-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 5rem;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 64px;
   align-items: start;
 }
+.doss-form-texto > p { margin-top: 16px; font-size: 16px; line-height: 26px; color: var(--mn-texto-2); }
 
-.doss-form-texto h2 {
-  font-family: 'Montserrat', sans-serif;
-  font-size: clamp(1.8rem, 3vw, 2.6rem);
-  font-weight: 800;
-  text-transform: uppercase;
-  line-height: 1.15;
-  margin-bottom: 1rem;
-}
-
-.doss-form-texto p {
-  font-size: 0.92rem;
-  color: var(--white-muted);
-  line-height: 1.75;
-  margin-bottom: 1.5rem;
-}
-
-.doss-form-garantias {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-  margin-bottom: 2rem;
-}
-
-.doss-form-garantias div {
-  font-size: 0.85rem;
-  color: var(--white-muted);
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.doss-form-garantias div::before { content: none; }
+.doss-garantias { list-style: none; margin: 24px 0 32px; display: flex; flex-direction: column; gap: 10px; }
+.doss-garantias li { display: flex; align-items: center; gap: 10px; font-size: 15px; line-height: 22px; color: var(--mn-texto-2); }
+.doss-garantias .icone { color: var(--mn-positivo); }
 
 .doss-consultor {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  background: var(--dark-2);
-  border-radius: 8px;
-  padding: 1.2rem;
-  border-left: 3px solid var(--red);
+  gap: 16px;
+  padding: 16px;
+  background: var(--mn-cartao);
+  border: 1px solid var(--mn-linha);
+  border-radius: 12px;
 }
+.doss-consultor img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; object-position: 50% 15%; background: #c9cbcf; }
+.doss-consultor div { display: flex; flex-direction: column; gap: 2px; }
+.doss-consultor strong { font-size: 15px; font-weight: 500; }
+.doss-consultor span { font-size: 13px; color: var(--mn-texto-3); }
+.doss-consultor a { display: inline-flex; align-items: center; gap: 8px; margin-top: 4px; font-size: 14px; color: var(--mn-texto); }
+.doss-consultor a .icone { color: var(--mn-texto-3); }
 
-.doss-consultor img {
+.doss-form-card {
+  background: var(--mn-cartao);
+  border: 1px solid var(--mn-linha);
+  border-radius: 16px;
+  padding: 32px;
+}
+.doss-form { display: flex; flex-direction: column; gap: 20px; }
+.doss-form h3 { font-size: 24px; line-height: 1.2; font-weight: 500; letter-spacing: -0.01em; }
+.doss-form > p { margin-top: -12px; font-size: 15px; color: var(--mn-texto-2); }
+.df-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.df-group { display: flex; flex-direction: column; gap: 8px; }
+.df-group label { font-size: 13px; line-height: 20px; font-weight: 500; color: var(--mn-texto-2); }
+.df-group input,
+.df-group textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 16px;
+  border: 1px solid var(--mn-linha-forte);
+  border-radius: 8px;
+  background: var(--mn-fundo);
+  color: var(--mn-texto);
+  font: 400 15px 'Montserrat', sans-serif;
+  outline: none;
+  transition: border-color 150ms var(--mn-curva), box-shadow 150ms var(--mn-curva);
+}
+.df-group textarea { resize: vertical; }
+.df-group input::placeholder, .df-group textarea::placeholder { color: var(--mn-texto-3); opacity: 1; }
+.df-group input:focus, .df-group textarea:focus { border-color: var(--mn-texto-2); box-shadow: 0 0 0 3px rgba(238, 241, 246, 0.10); }
+.df-btn { width: 100%; }
+.df-btn:disabled { opacity: 0.7; cursor: wait; }
+.df-erro { color: #f07a7e; font-size: 14px; text-align: center; }
+.df-erro a { color: var(--mn-texto); text-decoration: underline; }
+.df-disclaimer { font-size: 13px; color: var(--mn-texto-3); text-align: center; }
+
+.doss-sucesso { text-align: center; padding: 32px 0; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.ds-icon {
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  object-fit: cover;
-  object-position: top;
-  border: 2px solid var(--red);
-  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: var(--mn-elevado);
+  border: 1px solid var(--mn-linha-forte);
+  color: var(--mn-positivo);
+}
+.doss-sucesso h3 { font-size: 24px; font-weight: 500; }
+.doss-sucesso p { color: var(--mn-texto-2); margin-bottom: 8px; }
+
+@media (max-width: 960px) {
+  .doss-seccao { padding: 64px 0; }
+  .doss-titulo { font-size: 28px; }
+  .doss-hero { padding: 104px 0 56px; }
+  .doss-hero-grid, .doss-intro-inner, .doss-form-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .doss-hero h1 { font-size: 40px; max-width: none; }
+  .doss-hero-foto { max-width: 440px; }
+  .doss-test-grid { grid-template-columns: minmax(0, 1fr); }
+  .dp-items { padding-left: 0; }
 }
 
-.doss-consultor > div { display: flex; flex-direction: column; gap: 0.15rem; }
-.doss-consultor strong { font-size: 0.92rem; font-weight: 800; color: var(--white); }
-.doss-consultor span { font-size: 0.72rem; color: var(--white-muted); }
-.doss-consultor a { font-size: 0.78rem; color: var(--red); font-weight: 600; text-decoration: none; margin-top: 0.2rem; }
-
-/* Formulário card */
-.doss-form-card {
-  background: var(--blue);
-  border: 1px solid rgba(216,12,33,0.2);
-  border-top: 4px solid var(--red);
-  border-radius: 12px;
-  padding: 2rem;
-}
-
-.doss-form h3 {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 1rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  margin-bottom: 0.3rem;
-}
-
-.doss-form > p { font-size: 0.8rem; color: var(--white-muted); margin-bottom: 1.5rem; }
-
-.doss-form { display: flex; flex-direction: column; gap: 0.9rem; }
-
-.df-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
-
-.df-group { display: flex; flex-direction: column; gap: 0.35rem; }
-
-.df-group label {
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--white-muted);
-}
-
-.df-group input,
-.df-group textarea {
-  background: rgba(255,255,255,0.05);
-  border: 1px solid rgba(255,255,255,0.1);
-  border-radius: 4px;
-  padding: 0.75rem 0.9rem;
-  color: var(--white);
-  font-size: 0.88rem;
-  font-family: 'Montserrat', sans-serif;
-  outline: none;
-  transition: border-color 0.2s;
-  width: 100%;
-  resize: none;
-}
-
-.df-group input::placeholder,
-.df-group textarea::placeholder { color: rgba(168,180,196,0.35); }
-.df-group input:focus,
-.df-group textarea:focus { border-color: var(--red); }
-
-.df-btn {
-  background: var(--red);
-  color: var(--white);
-  padding: 1rem;
-  border: none;
-  border-radius: 6px;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 0.9rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: all 0.2s;
-  margin-top: 0.3rem;
-}
-
-.df-btn:hover:not(:disabled) {
-  background: var(--red-light);
-  transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(216,12,33,0.3);
-}
-
-.df-btn.loading { opacity: 0.65; cursor: not-allowed; }
-
-.df-erro { font-size: 0.8rem; color: #ff6b6b; text-align: center; }
-.df-erro a { color: var(--red); text-decoration: underline; }
-.df-disclaimer { font-size: 0.66rem; color: rgba(168,180,196,0.3); text-align: center; line-height: 1.5; }
-
-/* Sucesso */
-.doss-sucesso { text-align: center; padding: 2.5rem 1rem; }
-
-.ds-icon {
-  width: 64px; height: 64px;
-  background: var(--red);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.8rem;
-  color: var(--white);
-  margin: 0 auto 1.2rem;
-}
-
-.doss-sucesso h3 {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 1.3rem;
-  font-weight: 800;
-  margin-bottom: 0.6rem;
-}
-
-.doss-sucesso p { color: var(--white-muted); font-size: 0.88rem; line-height: 1.7; margin-bottom: 1.5rem; }
-
-.ds-wa {
-  display: inline-block;
-  background: #25D366;
-  color: #fff;
-  padding: 0.85rem 2rem;
-  border-radius: 6px;
-  font-weight: 700;
-  font-size: 0.88rem;
-  text-decoration: none;
-  transition: background 0.2s;
-}
-
-.ds-wa:hover { background: #1ebe5a; }
-
-/* ══════════════════════════════
-   RESPONSIVE
-══════════════════════════════ */
-@media (max-width: 1000px) {
-  .doss-hero-grid { grid-template-columns: 1fr; padding-top: 9rem; }
-  .doss-hero-foto { display: none; }
-  .doss-intro-inner { grid-template-columns: 1fr; gap: 3rem; }
-  .doss-form-grid { grid-template-columns: 1fr; gap: 3rem; }
-  .dcb-inner { flex-direction: column; text-align: center; }
-}
-
-@media (max-width: 700px) {
-  .doss-pilar { grid-template-columns: 48px 1fr; gap: 1rem; }
-  .dp-num { width: 42px; height: 42px; font-size: 0.75rem; }
-  .dp-card-header { flex-direction: column; gap: 0.8rem; }
-  .df-row { grid-template-columns: 1fr; }
-  .doss-hero-stats { gap: 1.5rem; }
-  .dcb-ctas { flex-direction: column; width: 100%; }
-  .dcb-ctas a { text-align: center; }
+@media (max-width: 640px) {
+  .doss-hero h1 { font-size: 36px; }
+  .doss-hero-ctas .mn-btn, .dcb-ctas .mn-btn { width: 100%; }
+  .doss-pilar { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .dp-num { padding-top: 0; }
+  .dp-topo { flex-wrap: wrap; }
+  .dp-destaque { order: 3; }
+  .dp-items div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .dcb-inner { padding: 24px 20px; }
+  .doss-form-card { padding: 24px 20px; }
+  .df-row { grid-template-columns: minmax(0, 1fr); }
 }

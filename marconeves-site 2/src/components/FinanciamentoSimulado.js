@@ -1,5 +1,6 @@
 import React from 'react';
 import { TAXAS_FINANCIAMENTO as T } from '../data/taxasFinanciamento';
+import { IconMensagem } from './Icons';
 
 function calcPMT(principal, taxaAnualPct, meses) {
   const r = taxaAnualPct / 100 / 12;
@@ -42,8 +43,8 @@ export default function FinanciamentoSimulado({ preco, refImovel, titulo }) {
   );
 
   return (
-    <div className="imovel-financiamento">
-      <h2>Simulação de Financiamento</h2>
+    <section className="imovel-bloco imovel-financiamento">
+      <h2>Simulação de financiamento</h2>
       <div className="financ-grid">
         <div className="financ-linha">
           <span>Valor do imóvel</span>
@@ -80,10 +81,11 @@ export default function FinanciamentoSimulado({ preco, refImovel, titulo }) {
         href={`https://wa.me/351969692793?text=${msgWhats}`}
         target="_blank"
         rel="noopener noreferrer"
-        className="financ-cta"
+        className="mn-btn mn-btn-secundario financ-cta"
       >
-        💬 Pedir simulação personalizada
+        <IconMensagem size={16} />
+        Pedir simulação personalizada
       </a>
-    </div>
+    </section>
   );
 }

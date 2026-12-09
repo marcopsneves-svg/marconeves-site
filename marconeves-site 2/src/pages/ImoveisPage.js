@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import CartaoImovel from '../components/CartaoImovel';
+import { IconMensagem } from '../components/Icons';
 import './ImoveisPage.css';
 
-const IMOVEIS = [
+export const IMOVEIS = [
   {
     id: 9, slug: 't1-alverca-centro', tipo: 'T1', preco: '220 000 €',
     zona: 'Alverca do Ribatejo', freguesia: 'Centro',
@@ -99,78 +100,46 @@ export default function ImoveisPage() {
     <div className="imoveis-page">
       <Navbar />
 
-      <div className="imoveis-hero">
-        <div className="ih-bg" />
+      <header className="mn-hero">
         <div className="container">
-          <span className="section-label">Portfólio</span>
-          <h1>Imóveis Disponíveis</h1>
-          <p>Acompanho pessoalmente cada imóvel, do primeiro contacto à escritura.</p>
-          <div className="ih-stats">
-            <div><strong>{IMOVEIS.length}</strong><span>imóveis activos</span></div>
-            <div><strong>24h</strong><span>resposta garantida</span></div>
-            <div><strong>AMI 7772</strong><span>licença RE/MAX</span></div>
+          <span className="mn-eyebrow">Portfólio</span>
+          <h1>Imóveis à venda</h1>
+          <p className="mn-hero-lead">Acompanho pessoalmente cada imóvel, do primeiro contacto à escritura.</p>
+          <div className="mn-numeros">
+            <div><strong>{IMOVEIS.length}</strong><span>Imóveis ativos</span></div>
+            <div><strong>24h</strong><span>Resposta garantida</span></div>
+            <div><strong>AMI 7772</strong><span>Licença RE/MAX</span></div>
           </div>
         </div>
-      </div>
+      </header>
 
       <div className="imoveis-body">
         <div className="container">
-          <div className="filtros">
+          <div className="filtros" role="group" aria-label="Filtrar por tipologia">
             {['todos','T1','T2','T3','T4'].map(f => (
-              <button key={f} className={`filtro-btn ${filtro===f?'ativo':''}`} onClick={() => setFiltro(f)}>
+              <button key={f} type="button" className={`filtro-btn ${filtro===f?'ativo':''}`} aria-pressed={filtro===f} onClick={() => setFiltro(f)}>
                 {f === 'todos' ? 'Todos' : f}
               </button>
             ))}
           </div>
 
-          <div className="imoveis-grid">
-            {imovelFiltrado.map(im => (
-              <Link to={`/imoveis/${im.slug}`} key={im.id} className="imovel-card">
-                <div className="ic-foto">
-                  <img src={im.foto} alt={`${im.tipo} em ${im.zona}`} />
-                  <span className="ic-tipo">{im.tipo}</span>
-                  {im.precoAnterior && <span className="ic-reducao">⬇ Redução</span>}
-                  <div className="ic-hover-overlay">
-                    <span>Ver ficha completa →</span>
-                  </div>
-                </div>
-                <div className="ic-corpo">
-                  <div className="ic-top">
-                    <div>
-                      <p className="ic-zona">📍 {im.freguesia}, {im.zona}</p>
-                      <h3>{im.tipo} em {im.zona}</h3>
-                    </div>
-                    <div className="ic-preco-box">
-                      {im.precoAnterior && <span className="ic-preco-ant">{im.precoAnterior}</span>}
-                      <span className="ic-preco">{im.preco}</span>
-                    </div>
-                  </div>
-                  {im.destaque && <p className="ic-destaque">✦ {im.destaque}</p>}
-                  <p className="ic-desc">{im.desc}</p>
-                  <div className="ic-specs">
-                    <span>🛏 {im.quartos}</span>
-                    <span>🚿 {im.wc}</span>
-                    <span>📐 {im.area}</span>
-                    <span>🏢 {im.piso}</span>
-                    <span className={`ic-energia energia-${im.energia.toLowerCase()}`}>{im.energia}</span>
-                  </div>
-                  <div className="ic-footer">
-                    <span className="ic-ref">Ref: {im.ref}</span>
-                    <span className="ic-cta">Ver ficha →</span>
-                  </div>
-                </div>
-              </Link>
-            ))}
-          </div>
+          {imovelFiltrado.length > 0 ? (
+            <div className="imoveis-grid">
+              {imovelFiltrado.map(im => <CartaoImovel key={im.id} im={im} mostrarPiso mostrarRef />)}
+            </div>
+          ) : (
+            <p className="imoveis-vazio">Neste momento não tenho imóveis {filtro} à venda. Fale comigo e procuro por si.</p>
+          )}
 
           <div className="imoveis-nao-encontrou">
-            <div className="inef-inner">
+            <div>
               <h3>Não encontrou o que procura?</h3>
               <p>Diga-me o que procura e encontro o imóvel certo para si — tenho acesso a todo o portfólio RE/MAX.</p>
-              <a href="https://wa.me/351969692793?text=Olá%20Marco,%20estou%20à%20procura%20de%20um%20imóvel%20e%20não%20encontrei%20no%20seu%20site." target="_blank" rel="noopener noreferrer" className="inef-btn">
-                💬 Falar no WhatsApp
-              </a>
             </div>
+            <a href="https://wa.me/351969692793?text=Olá%20Marco,%20estou%20à%20procura%20de%20um%20imóvel%20e%20não%20encontrei%20no%20seu%20site." target="_blank" rel="noopener noreferrer" className="mn-btn mn-btn-secundario">
+              <IconMensagem />
+              Falar no WhatsApp
+            </a>
           </div>
         </div>
       </div>

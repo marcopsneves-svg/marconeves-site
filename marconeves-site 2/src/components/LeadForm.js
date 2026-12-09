@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import './LeadForm.css';
+import { IconMensagem, IconCheck } from './Icons';
 
 // ─────────────────────────────────────────────────────────────────
 // INSTRUÇÃO: Substitui APENAS esta linha com o teu email real
@@ -90,11 +91,11 @@ export default function LeadForm({ tipo = 'avaliacao', titulo, subtitulo }) {
   if (estado === 'sucesso') {
     return (
       <div className="form-sucesso">
-        <div className="sucesso-icon">✓</div>
-        <h3>Pedido enviado com sucesso!</h3>
+        <div className="sucesso-icon"><IconCheck size={24} /></div>
+        <h3>Pedido enviado</h3>
         <p>
-          Recebi o teu pedido e vou entrar em contacto brevemente.<br />
-          O WhatsApp vai abrir automaticamente para confirmares.
+          Recebi o seu pedido e vou entrar em contacto brevemente.<br />
+          O WhatsApp vai abrir automaticamente para confirmar.
         </p>
         <a
           href={`https://wa.me/351969692793?text=${encodeURIComponent('Olá Marco! Enviei um formulário no seu site e gostaria de mais informações.')}`}
@@ -102,7 +103,8 @@ export default function LeadForm({ tipo = 'avaliacao', titulo, subtitulo }) {
           rel="noopener noreferrer"
           className="btn-whatsapp"
         >
-          💬 Falar no WhatsApp agora
+          <IconMensagem size={18} />
+          Falar no WhatsApp agora
         </a>
         <button className="btn-reset" onClick={() => { setEstado('idle'); setForm({ nome:'',telefone:'',email:'',morada:'',tipologia:'',financiamento:'',mensagem:'' }); }}>
           Enviar outro pedido
@@ -119,13 +121,13 @@ export default function LeadForm({ tipo = 'avaliacao', titulo, subtitulo }) {
       <form onSubmit={handleSubmit} className="lead-form">
         <div className="form-row">
           <div className="form-group">
-            <label>Nome Completo *</label>
+            <label>Nome completo *</label>
             <input
               type="text"
               name="nome"
               value={form.nome}
               onChange={handleChange}
-              placeholder="O teu nome"
+              placeholder="O seu nome"
               required
             />
           </div>
@@ -149,20 +151,20 @@ export default function LeadForm({ tipo = 'avaliacao', titulo, subtitulo }) {
             name="email"
             value={form.email}
             onChange={handleChange}
-            placeholder="o.teu@email.com"
+            placeholder="o.seu@email.com"
             required
           />
         </div>
 
         {!isImovel && (
           <div className="form-group">
-            <label>Morada / Zona do Imóvel *</label>
+            <label>Morada ou zona do imóvel *</label>
             <input
               type="text"
               name="morada"
               value={form.morada}
               onChange={handleChange}
-              placeholder="Ex: Rua das Flores, Lisboa / Póvoa de Santa Iria"
+              placeholder="Ex: Rua das Flores, Póvoa de Santa Iria"
               required
             />
           </div>
@@ -170,9 +172,9 @@ export default function LeadForm({ tipo = 'avaliacao', titulo, subtitulo }) {
 
         {!isImovel && (
           <div className="form-group">
-            <label>Tipologia do Imóvel</label>
+            <label>Tipologia do imóvel</label>
             <select name="tipologia" value={form.tipologia} onChange={handleChange}>
-              <option value="">Seleciona a tipologia</option>
+              <option value="">Selecione a tipologia</option>
               <option value="T0">T0 - Studio</option>
               <option value="T1">T1</option>
               <option value="T2">T2</option>
@@ -190,7 +192,7 @@ export default function LeadForm({ tipo = 'avaliacao', titulo, subtitulo }) {
           <div className="form-group">
             <label>Já tem crédito habitação aprovado?</label>
             <select name="financiamento" value={form.financiamento} onChange={handleChange}>
-              <option value="">Seleciona uma opção</option>
+              <option value="">Selecione uma opção</option>
               <option value="Sim, já tenho aprovação/pré-aprovação">Sim, já tenho aprovação ou pré-aprovação</option>
               <option value="Ainda não, vou precisar de financiamento">Ainda não, vou precisar de financiamento</option>
               <option value="Não vou precisar de crédito (compra a pronto)">Não vou precisar de crédito (compra a pronto)</option>
@@ -205,7 +207,7 @@ export default function LeadForm({ tipo = 'avaliacao', titulo, subtitulo }) {
             name="mensagem"
             value={form.mensagem}
             onChange={handleChange}
-            placeholder="Alguma informação adicional que queiras partilhar..."
+            placeholder="Alguma informação que queira partilhar"
             rows={4}
           />
         </div>
@@ -216,21 +218,21 @@ export default function LeadForm({ tipo = 'avaliacao', titulo, subtitulo }) {
           disabled={estado === 'loading'}
         >
           {estado === 'loading' ? (
-            <span>A enviar...</span>
+            <span>A enviar…</span>
           ) : (
-            <span>{isImovel ? 'Pedir Informações →' : 'Pedir Avaliação Gratuita →'}</span>
+            <span>{isImovel ? 'Pedir informações' : tipo === 'contacto' ? 'Enviar mensagem' : 'Pedir avaliação gratuita'}</span>
           )}
         </button>
 
         {estado === 'erro' && (
           <p className="form-erro">
-            Houve um erro. Por favor liga para{' '}
-            <a href="tel:+351969692793">+351 969 692 793</a> ou envia WhatsApp.
+            Houve um erro. Por favor ligue para{' '}
+            <a href="tel:+351969692793">+351 969 692 793</a> ou envie WhatsApp.
           </p>
         )}
 
         <p className="form-disclaimer">
-          Os teus dados são confidenciais e usados apenas para contacto.
+          Os seus dados são confidenciais e usados apenas para contacto.
         </p>
       </form>
     </div>

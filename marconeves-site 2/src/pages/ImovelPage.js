@@ -4,6 +4,12 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import LeadForm from '../components/LeadForm';
 import FinanciamentoSimulado from '../components/FinanciamentoSimulado';
+import CartaoImovel from '../components/CartaoImovel';
+import { IMOVEIS } from './ImoveisPage';
+import {
+  IconLocal, IconPesquisa, IconChevronEsquerda, IconChevronDireita, IconFechar,
+  IconCheck, IconMensagem, IconLigacao, IconTelefone, IconSeta, IconSetaEsquerda,
+} from '../components/Icons';
 import './ImovelPage.css';
 
 const IMOVEIS_DADOS = {
@@ -305,7 +311,7 @@ A localização é outro dos grandes pontos fortes: a apenas 2 minutos do Hospit
     piso: '6.º Andar', elevador: true, estacionamento: '3+ lugares', ano: 2007, energia: 'C',
     ref: '121981260-247',
     zona: 'Malvarosa, Alverca do Ribatejo',
-    destaque: '⬇️ Redução de preço · Garagem 4 carros · Duas frentes',
+    destaque: 'Redução de preço · Garagem 4 carros · Duas frentes',
     descricao: `Um T4 na praça principal da Malvarosa não surge todos os dias. Aqui, tudo acontece à porta: comércio, serviços, restauração e acessos rápidos.
 
 Com 180 m² de área útil e mais 80 m² de área dependente, este apartamento oferece espaço real para quem precisa de conforto sem apertos. As duas frentes garantem luz natural ao longo do dia.
@@ -381,26 +387,42 @@ function Galeria({ pasta, numFotos, fotosNomes }) {
     <div className="galeria">
       <div className="galeria-principal" onClick={() => setLightboxAberto(true)}>
         <img src={fotos[fotoAtiva]} alt={`Foto ${fotoAtiva + 1}`} />
-        <div className="galeria-overlay"><span>🔍 Ver em grande</span></div>
-        <div className="galeria-contador">{fotoAtiva + 1} / {fotos.length}</div>
-        <button className="galeria-nav galeria-nav-esq" onClick={e => { e.stopPropagation(); anterior(); }}>‹</button>
-        <button className="galeria-nav galeria-nav-dir" onClick={e => { e.stopPropagation(); proximo(); }}>›</button>
+        <span className="galeria-ampliar"><IconPesquisa size={16} />Ver em grande</span>
+        <span className="galeria-contador">{fotoAtiva + 1} / {fotos.length}</span>
+        <button type="button" aria-label="Foto anterior" className="galeria-nav galeria-nav-esq" onClick={e => { e.stopPropagation(); anterior(); }}><IconChevronEsquerda /></button>
+        <button type="button" aria-label="Foto seguinte" className="galeria-nav galeria-nav-dir" onClick={e => { e.stopPropagation(); proximo(); }}><IconChevronDireita /></button>
       </div>
       <div className="galeria-thumbs">
         {fotos.map((f, i) => (
-          <img key={i} src={f} alt={`Foto ${i + 1}`} className={`thumb ${i === fotoAtiva ? 'ativa' : ''}`} onClick={() => setFotoAtiva(i)} />
+          <img key={i} src={f} alt={`Foto ${i + 1}`} loading="lazy" className={`thumb ${i === fotoAtiva ? 'ativa' : ''}`} onClick={() => setFotoAtiva(i)} />
         ))}
       </div>
       {lightboxAberto && (
         <div className="lightbox" onClick={() => setLightboxAberto(false)}>
-          <button className="lightbox-fechar" onClick={() => setLightboxAberto(false)}>✕</button>
-          <button className="lightbox-nav lightbox-esq" onClick={e => { e.stopPropagation(); anterior(); }}>‹</button>
+          <button type="button" aria-label="Fechar" className="lightbox-fechar" onClick={() => setLightboxAberto(false)}><IconFechar /></button>
+          <button type="button" aria-label="Foto anterior" className="lightbox-nav lightbox-esq" onClick={e => { e.stopPropagation(); anterior(); }}><IconChevronEsquerda /></button>
           <img src={fotos[fotoAtiva]} alt={`Foto ${fotoAtiva + 1}`} onClick={e => e.stopPropagation()} />
-          <button className="lightbox-nav lightbox-dir" onClick={e => { e.stopPropagation(); proximo(); }}>›</button>
+          <button type="button" aria-label="Foto seguinte" className="lightbox-nav lightbox-dir" onClick={e => { e.stopPropagation(); proximo(); }}><IconChevronDireita /></button>
           <div className="lightbox-contador">{fotoAtiva + 1} / {fotos.length}</div>
         </div>
       )}
     </div>
+  );
+}
+
+function BotaoCopiar({ url }) {
+  const [copiado, setCopiado] = useState(false);
+  const copiar = () => {
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => {
+      setCopiado(true);
+      setTimeout(() => setCopiado(false), 2000);
+    });
+  };
+  return (
+    <button type="button" className="btn-partilha" onClick={copiar}>
+      {copiado ? <IconCheck size={16} /> : <IconLigacao size={16} />}
+      {copiado ? 'Link copiado' : 'Copiar link'}
+    </button>
   );
 }
 
@@ -409,124 +431,129 @@ export default function ImovelPage() {
   const im = IMOVEIS_DADOS[slug];
 
   if (!im) return (
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '1rem' }}>
-      <h2>Imóvel não encontrado</h2>
-      <Link to="/imoveis" style={{ color: 'var(--red)' }}>← Ver todos os imóveis</Link>
+    <div className="imovel-page">
+      <Navbar />
+      <div className="imovel-nao-encontrado">
+        <h1>Imóvel não encontrado</h1>
+        <p>Este imóvel pode já ter sido vendido.</p>
+        <Link to="/imoveis" className="mn-btn mn-btn-secundario"><IconSetaEsquerda size={16} />Ver todos os imóveis</Link>
+      </div>
+      <Footer />
     </div>
   );
 
   const urlPartilha = `https://www.marconevesimobiliario.com/imoveis/${slug}`;
   const textoPartilha = encodeURIComponent(`${im.titulo} · ${im.preco} · ${im.zona}`);
+  const outros = IMOVEIS.filter(i => i.slug !== slug).slice(0, 3);
 
   return (
     <div className="imovel-page">
       <Navbar />
 
-      <div className="imovel-hero">
+      <header className="imovel-hero">
         <div className="container">
-          <div className="imovel-breadcrumb">
-            <Link to="/">Início</Link> → <Link to="/imoveis">Imóveis</Link> → <span>{im.tipo}</span>
-          </div>
+          <nav className="imovel-breadcrumb" aria-label="Caminho">
+            <Link to="/">Início</Link>
+            <span aria-hidden="true">/</span>
+            <Link to="/imoveis">Imóveis</Link>
+            <span aria-hidden="true">/</span>
+            <span>{im.tipo}</span>
+          </nav>
           <div className="imovel-hero-top">
             <div>
-              <span className="imovel-tipo-badge">{im.tipo}</span>
               <h1>{im.titulo}</h1>
-              <p className="imovel-subtitulo">📍 {im.subtitulo}</p>
-              {im.destaque && <p className="imovel-destaque-badge">{im.destaque}</p>}
+              <p className="imovel-subtitulo"><IconLocal size={16} />{im.subtitulo}</p>
+              {im.destaque && <p className="imovel-destaque">{im.destaque}</p>}
             </div>
             <div className="imovel-preco-hero">
               {im.precoAnterior && <span className="preco-riscado">{im.precoAnterior}</span>}
               <span className="preco-grande">{im.preco}</span>
-              <span className="preco-ref">Ref: {im.ref}</span>
+              <span className="preco-ref">Ref. {im.ref}</span>
             </div>
           </div>
         </div>
-      </div>
+      </header>
 
       <div className="imovel-body">
         <div className="container imovel-layout">
           <div className="imovel-esq">
             <Galeria pasta={im.pasta} numFotos={im.numFotos} fotosNomes={im.fotos} />
 
-            <div className="imovel-descricao">
+            <section className="imovel-bloco imovel-descricao">
               <h2>Descrição</h2>
               {im.descricao.split('\n\n').map((p, i) => <p key={i}>{p}</p>)}
-            </div>
+            </section>
 
-            <div className="imovel-caracteristicas">
+            <section className="imovel-bloco">
               <h2>Características</h2>
-              <div className="caract-grid">
+              <ul className="caract-grid">
                 {im.caracteristicas.map((c, i) => (
-                  <div key={i} className="caract-item">
-                    <span className="caract-check">✓</span>
+                  <li key={i} className="caract-item">
+                    <IconCheck size={16} />
                     <span>{c}</span>
-                  </div>
+                  </li>
                 ))}
-              </div>
-            </div>
+              </ul>
+            </section>
 
             <FinanciamentoSimulado preco={im.preco} refImovel={im.ref} titulo={im.titulo} />
 
-            <div className="imovel-partilhar">
-              <h3>Partilhar este imóvel</h3>
+            <section className="imovel-bloco imovel-partilhar">
+              <h2>Partilhar este imóvel</h2>
               <div className="partilhar-btns">
-                <a href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(urlPartilha)}`} target="_blank" rel="noopener noreferrer" className="btn-partilha btn-fb">
-                  <span>f</span> Facebook
+                <a href={`https://wa.me/?text=${textoPartilha}%20${encodeURIComponent(urlPartilha)}`} target="_blank" rel="noopener noreferrer" className="btn-partilha">
+                  <IconMensagem size={16} /> WhatsApp
                 </a>
-                <a href={`https://wa.me/?text=${textoPartilha}%20${encodeURIComponent(urlPartilha)}`} target="_blank" rel="noopener noreferrer" className="btn-partilha btn-wa">
-                  <span>💬</span> WhatsApp
+                <a href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(urlPartilha)}`} target="_blank" rel="noopener noreferrer" className="btn-partilha">
+                  Facebook
                 </a>
-                <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" className="btn-partilha btn-ig" title="Abre o Instagram — partilha manualmente com as fotos">
-                  <span>📷</span> Instagram
-                </a>
-                <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" className="btn-partilha btn-tt" title="Abre o TikTok — cria vídeo com as fotos">
-                  <span>♪</span> TikTok
-                </a>
-                <button className="btn-partilha btn-copy" onClick={() => { navigator.clipboard.writeText(urlPartilha); alert('Link copiado!'); }}>
-                  <span>🔗</span> Copiar link
-                </button>
+                <BotaoCopiar url={urlPartilha} />
               </div>
-              <p className="partilha-nota">* Instagram e TikTok não permitem partilha direta de links externos. Usa as fotos e o link na bio.</p>
-            </div>
+            </section>
           </div>
 
           <aside className="imovel-sidebar">
             <div className="ficha-tecnica">
-              <h3>Ficha Técnica</h3>
-              <div className="ficha-linha"><span>Tipologia</span><strong>{im.tipo}</strong></div>
-              <div className="ficha-linha"><span>Área</span><strong>{im.area}</strong></div>
-              {im.areaUtil && <div className="ficha-linha"><span>Área útil</span><strong>{im.areaUtil}</strong></div>}
-              {im.areaTotal && <div className="ficha-linha"><span>Área total</span><strong>{im.areaTotal}</strong></div>}
-              {im.areaArrecadacao && <div className="ficha-linha"><span>Arrecadação</span><strong>{im.areaArrecadacao}</strong></div>}
-              {im.areaDependente && <div className="ficha-linha"><span>Área dependente</span><strong>{im.areaDependente}</strong></div>}
-              <div className="ficha-linha"><span>Quartos</span><strong>{im.quartos}</strong></div>
-              <div className="ficha-linha"><span>WC</span><strong>{im.wc}</strong></div>
-              <div className="ficha-linha"><span>Piso</span><strong>{im.piso}</strong></div>
-              <div className="ficha-linha"><span>Elevador</span><strong>{im.elevador ? 'Sim' : 'Não'}</strong></div>
-              <div className="ficha-linha"><span>Estacionamento</span><strong>{im.estacionamento}</strong></div>
-              {im.ano && <div className="ficha-linha"><span>Ano construção</span><strong>{im.ano}</strong></div>}
-              <div className="ficha-linha"><span>Classe energética</span><strong>{im.energia}</strong></div>
-              <div className="ficha-linha"><span>Referência</span><strong>{im.ref}</strong></div>
+              <h3>Ficha técnica</h3>
+              <dl>
+                <div className="ficha-linha"><dt>Tipologia</dt><dd>{im.tipo}</dd></div>
+                <div className="ficha-linha"><dt>Área</dt><dd>{im.area}</dd></div>
+                {im.areaUtil && <div className="ficha-linha"><dt>Área útil</dt><dd>{im.areaUtil}</dd></div>}
+                {im.areaTotal && <div className="ficha-linha"><dt>Área total</dt><dd>{im.areaTotal}</dd></div>}
+                {im.areaArrecadacao && <div className="ficha-linha"><dt>Arrecadação</dt><dd>{im.areaArrecadacao}</dd></div>}
+                {im.areaDependente && <div className="ficha-linha"><dt>Área dependente</dt><dd>{im.areaDependente}</dd></div>}
+                <div className="ficha-linha"><dt>Quartos</dt><dd>{im.quartos}</dd></div>
+                <div className="ficha-linha"><dt>WC</dt><dd>{im.wc}</dd></div>
+                <div className="ficha-linha"><dt>Piso</dt><dd>{im.piso}</dd></div>
+                <div className="ficha-linha"><dt>Elevador</dt><dd>{im.elevador ? 'Sim' : 'Não'}</dd></div>
+                <div className="ficha-linha"><dt>Estacionamento</dt><dd>{im.estacionamento}</dd></div>
+                {im.ano && <div className="ficha-linha"><dt>Ano de construção</dt><dd>{im.ano}</dd></div>}
+                <div className="ficha-linha"><dt>Classe energética</dt><dd>{im.energia}</dd></div>
+                <div className="ficha-linha"><dt>Referência</dt><dd>{im.ref}</dd></div>
+              </dl>
             </div>
 
             <div className="sidebar-consultor">
-              <img src="/marco-fato.jpg" alt="Marco Neves" />
-              <h4>Marco Neves</h4>
-              <p>Consultor Imobiliário<br/>RE/MAX Grupo Vantagem</p>
-              <p className="sc-ami">Licença AMI: 7772</p>
-              <a href="tel:+351969692793" className="sc-tel">📞 +351 969 692 793</a>
-              <a href={`https://wa.me/351969692793?text=Olá%20Marco,%20estou%20interessado%20no%20imóvel%20${im.ref}%20-%20${encodeURIComponent(im.titulo)}`} target="_blank" rel="noopener noreferrer" className="sc-wa">
-                💬 WhatsApp
+              <div className="sc-topo">
+                <img src="/marco-fato.jpg" alt="Marco Neves" />
+                <div>
+                  <h4>Marco Neves</h4>
+                  <p>Consultor imobiliário · RE/MAX Grupo Vantagem</p>
+                  <p className="sc-ami">Licença AMI 7772</p>
+                </div>
+              </div>
+              <a href="tel:+351969692793" className="mn-btn mn-btn-secundario"><IconTelefone size={16} />+351 969 692 793</a>
+              <a href={`https://wa.me/351969692793?text=Olá%20Marco,%20estou%20interessado%20no%20imóvel%20${im.ref}%20-%20${encodeURIComponent(im.titulo)}`} target="_blank" rel="noopener noreferrer" className="mn-btn mn-btn-secundario">
+                <IconMensagem size={16} />WhatsApp
               </a>
               {im.remax && im.remax !== 'https://www.remax.pt' && (
-                <a href={im.remax} target="_blank" rel="noopener noreferrer" className="sc-remax">
-                  Ver no RE/MAX →
+                <a href={im.remax} target="_blank" rel="noopener noreferrer" className="mn-link sc-remax">
+                  Ver no RE/MAX<IconSeta size={16} />
                 </a>
               )}
             </div>
 
             <div className="sidebar-form">
-              <p className="sidebar-form-titulo">Pedir Informações</p>
               <LeadForm
                 tipo={`imovel-${im.ref}`}
                 titulo="Pedir informações"
@@ -537,28 +564,19 @@ export default function ImovelPage() {
         </div>
       </div>
 
-      <div className="outros-imoveis">
-        <div className="container">
-          <h3>Outros imóveis disponíveis</h3>
-          <div className="outros-grid">
-            {Object.entries(IMOVEIS_DADOS).filter(([s]) => s !== slug).map(([s, i]) => {
-              const capa = i.fotos && i.fotos.length > 0
-                ? `/imoveis/${i.pasta}/${i.fotos[0]}`
-                : `/imoveis/${i.pasta}/foto-1.jpg`;
-              return (
-                <Link to={`/imoveis/${s}`} key={s} className="outro-card">
-                  <img src={capa} alt={i.titulo} />
-                  <div className="outro-info">
-                    <span className="outro-tipo">{i.tipo}</span>
-                    <p>{i.zona}</p>
-                    <strong>{i.preco}</strong>
-                  </div>
-                </Link>
-              );
-            })}
+      {outros.length > 0 && (
+        <section className="outros-imoveis">
+          <div className="container">
+            <div className="outros-topo">
+              <h2>Outros imóveis à venda</h2>
+              <Link to="/imoveis" className="mn-link">Ver todos<IconSeta size={16} /></Link>
+            </div>
+            <div className="outros-grid">
+              {outros.map(o => <CartaoImovel key={o.id} im={o} compacto />)}
+            </div>
           </div>
-        </div>
-      </div>
+        </section>
+      )}
 
       <Footer />
     </div>

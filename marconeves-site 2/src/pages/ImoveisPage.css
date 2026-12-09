@@ -1,335 +1,64 @@
-.imoveis-page { min-height: 100vh; background: var(--dark); }
+/* Lista de imóveis */
 
-/* â”€â”€ HERO â”€â”€ */
-.imoveis-hero {
-  position: relative;
-  padding: 10rem 2rem 5rem;
-  overflow: hidden;
-}
+.imoveis-page { min-height: 100vh; background: var(--mn-fundo); }
 
-.ih-bg {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, var(--dark) 0%, var(--blue) 60%, var(--dark) 100%);
-  z-index: 0;
-}
+.imoveis-body { padding: 48px 0 96px; }
 
-.ih-bg::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(216,12,33,0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(216,12,33,0.06) 1px, transparent 1px);
-  background-size: 60px 60px;
-}
-
-.imoveis-hero .container { position: relative; z-index: 1; }
-
-.imoveis-hero .section-label { display: block; margin-bottom: 0.8rem; }
-
-.imoveis-hero h1 {
-  font-family: 'Montserrat', sans-serif;
-  font-size: clamp(2.2rem, 5vw, 3.8rem);
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: -0.02em;
-  margin-bottom: 0.8rem;
-}
-
-.imoveis-hero p {
-  color: var(--white-muted);
-  font-size: 1rem;
-  margin-bottom: 2.5rem;
-  max-width: 500px;
-}
-
-.ih-stats {
-  display: flex;
-  gap: 3rem;
-}
-
-.ih-stats div {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-}
-
-.ih-stats strong {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 1.6rem;
-  font-weight: 800;
-  color: var(--red);
-}
-
-.ih-stats span {
-  font-size: 0.72rem;
-  color: var(--white-muted);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-/* â”€â”€ BODY â”€â”€ */
-.imoveis-body { padding: 4rem 0 6rem; }
-
-/* Filtros */
 .filtros {
   display: flex;
-  gap: 0.6rem;
-  margin-bottom: 3rem;
   flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 32px;
 }
 
 .filtro-btn {
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 8px;
+  border: 1px solid var(--mn-linha-forte);
   background: transparent;
-  border: 1px solid rgba(255,255,255,0.12);
-  color: var(--white-muted);
-  padding: 0.55rem 1.6rem;
-  border-radius: 30px;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 0.8rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s;
-  letter-spacing: 0.06em;
+  color: var(--mn-texto-2);
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 150ms var(--mn-curva), color 150ms var(--mn-curva), border-color 150ms var(--mn-curva);
 }
+.filtro-btn:hover { color: var(--mn-texto); border-color: var(--mn-texto-3); }
+.filtro-btn.ativo { background: var(--mn-texto); border-color: var(--mn-texto); color: var(--mn-fundo); }
 
-.filtro-btn:hover { border-color: var(--red); color: var(--white); }
-.filtro-btn.ativo { background: var(--red); border-color: var(--red); color: var(--white); }
-
-/* â”€â”€ GRID DE IMÃ“VEIS â”€â”€ */
 .imoveis-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-  gap: 2rem;
-  margin-bottom: 4rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
 }
 
-.imovel-card {
-  background: var(--dark-2);
-  border-radius: 10px;
-  overflow: hidden;
-  border: 1px solid rgba(255,255,255,0.06);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-  display: flex;
-  flex-direction: column;
-  text-decoration: none;
-  color: inherit;
+.imoveis-vazio {
+  padding: 48px 24px;
+  text-align: center;
+  color: var(--mn-texto-2);
+  border: 1px dashed var(--mn-linha-forte);
+  border-radius: 12px;
 }
 
-.imovel-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 20px 50px rgba(0,0,0,0.4);
-  border-color: rgba(216,12,33,0.25);
-}
-
-/* Foto */
-.ic-foto {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16/10;
-  overflow: hidden;
-  background: var(--dark-3);
-}
-
-.ic-foto img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.4s ease;
-}
-
-.imovel-card:hover .ic-foto img { transform: scale(1.05); }
-
-.ic-tipo {
-  position: absolute;
-  top: 1rem;
-  left: 1rem;
-  background: var(--red);
-  color: #fff;
-  font-size: 0.7rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  padding: 0.3rem 0.9rem;
-  border-radius: 3px;
-  z-index: 2;
-}
-
-.ic-reducao {
-  position: absolute;
-  top: 1rem;
-  right: 1rem;
-  background: #f5a623;
-  color: #fff;
-  font-size: 0.65rem;
-  font-weight: 700;
-  padding: 0.25rem 0.7rem;
-  border-radius: 3px;
-  z-index: 2;
-}
-
-.ic-hover-overlay {
-  position: absolute;
-  inset: 0;
-  background: rgba(216,12,33,0.75);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;
-  transition: opacity 0.25s ease;
-  z-index: 1;
-}
-
-.ic-hover-overlay span {
-  color: #fff;
-  font-size: 0.9rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.imovel-card:hover .ic-hover-overlay { opacity: 1; }
-
-/* Corpo do card */
-.ic-corpo {
-  padding: 1.5rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.7rem;
-  flex: 1;
-}
-
-.ic-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 1rem;
-}
-
-.ic-zona {
-  font-size: 0.72rem;
-  color: var(--white-muted);
-  margin-bottom: 0.3rem;
-}
-
-.ic-top h3 {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 1rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  color: var(--white);
-  line-height: 1.2;
-}
-
-.ic-preco-box { text-align: right; flex-shrink: 0; }
-
-.ic-preco-ant {
-  display: block;
-  font-size: 0.75rem;
-  color: rgba(168,180,196,0.4);
-  text-decoration: line-through;
-}
-
-.ic-preco {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 1.2rem;
-  font-weight: 800;
-  color: var(--white);
-  white-space: nowrap;
-}
-
-.ic-destaque {
-  font-size: 0.75rem;
-  color: var(--red);
-  font-weight: 600;
-  letter-spacing: 0.04em;
-}
-
-.ic-desc {
-  font-size: 0.84rem;
-  color: var(--white-muted);
-  line-height: 1.6;
-  flex: 1;
-}
-
-.ic-specs {
-  display: flex;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-  padding-top: 0.5rem;
-  border-top: 1px solid rgba(255,255,255,0.06);
-}
-
-.ic-specs span {
-  font-size: 0.75rem;
-  color: var(--white-muted);
-  background: rgba(255,255,255,0.05);
-  padding: 0.22rem 0.6rem;
-  border-radius: 3px;
-}
-
-.ic-energia {
-  font-weight: 800 !important;
-  color: #fff !important;
-}
-.energia-a { background: #1a9e1a !important; }
-.energia-b { background: #5cb85c !important; }
-.energia-c { background: #f0ad4e !important; }
-.energia-d { background: #e67e22 !important; }
-.energia-e, .energia-f, .energia-g { background: #c0392b !important; }
-
-.ic-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-top: 0.5rem;
-}
-
-.ic-ref { font-size: 0.68rem; color: rgba(168,180,196,0.3); }
-
-.ic-cta {
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--red);
-  transition: color 0.2s;
-}
-
-.imovel-card:hover .ic-cta { color: var(--red-light); }
-
-/* â”€â”€ NÃƒO ENCONTROU â”€â”€ */
 .imoveis-nao-encontrou {
-  background: linear-gradient(135deg, var(--blue) 0%, var(--dark-2) 100%);
-  border: 1px solid rgba(216,12,33,0.2);
-  border-left: 4px solid var(--red);
-  border-radius: 10px;
-  padding: 3rem;
+  margin-top: 64px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 32px;
+  background: var(--mn-cartao);
+  border: 1px solid var(--mn-linha);
+  border-radius: 16px;
 }
+.imoveis-nao-encontrou h3 { font-size: 22px; line-height: 1.25; font-weight: 500; margin-bottom: 8px; }
+.imoveis-nao-encontrou p { font-size: 15px; line-height: 24px; color: var(--mn-texto-2); max-width: 36rem; }
 
-.inef-inner { max-width: 560px; }
-
-.inef-inner h3 {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 1.3rem;
-  font-weight: 800;
-  margin-bottom: 0.6rem;
+@media (max-width: 960px) {
+  .imoveis-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-
-.inef-inner p { color: var(--white-muted); font-size: 0.92rem; line-height: 1.7; margin-bottom: 1.5rem; }
-
-.inef-btn {
-  display: inline-block;
-  background: #25D366;
-  color: #fff;
-  padding: 0.85rem 2rem;
-  border-radius: 6px;
-  font-weight: 700;
-  font-size: 0.9rem;
-  transition: background 0.2s;
-}
-.inef-btn:hover { background: #1ebe5a; }
-
-@media (max-width: 768px) {
-  .imoveis-grid { grid-template-columns: 1fr; }
-  .ih-stats { gap: 1.5rem; }
-  .imoveis-nao-encontrou { padding: 2rem; }
+@media (max-width: 640px) {
+  .imoveis-grid { grid-template-columns: minmax(0, 1fr); }
+  .imoveis-nao-encontrou { padding: 24px 20px; }
+  .imoveis-nao-encontrou .mn-btn { width: 100%; }
 }
