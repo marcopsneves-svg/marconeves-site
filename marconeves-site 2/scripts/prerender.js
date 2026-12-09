@@ -25,6 +25,9 @@ const ASSINATURA = ' | Marco Neves RE/MAX';
 
 // Títulos e descrições das páginas que não definem os seus. Tudo o resto usa o título (h1) da página.
 const META = {
+  '/avaliacao-gratuita': {
+    descricao: 'Avalie a sua casa em 2 minutos e receba três valores: venda rápida, valor de mercado e potencial máximo, calculados com escrituras reais da sua freguesia.',
+  },
   '/vender': {
     titulo: 'Vender casa: o meu método, do primeiro contacto à escritura | Marco Neves RE/MAX',
     descricao: 'Dossier do vendedor de Marco Neves, consultor RE/MAX em Alverca e Vila Franca de Xira: o método para vender a sua casa ao melhor preço, do primeiro contacto à escritura.',
@@ -51,7 +54,7 @@ const META = {
   },
   '/vila-franca-de-xira': {
     titulo: 'Consultor imobiliário em Vila Franca de Xira e Alverca | Marco Neves RE/MAX',
-    descricao: 'Vender casa em Vila Franca de Xira, Alverca, Póvoa de Santa Iria e Alhandra com Marco Neves, consultor RE/MAX. Avaliação gratuita em 24 horas.',
+    descricao: 'Vender casa em Vila Franca de Xira, Alverca, Póvoa de Santa Iria e Alhandra com Marco Neves, consultor RE/MAX. Avalie a sua casa online em 2 minutos.',
   },
   '/loures': {
     titulo: 'Consultor imobiliário em Loures | Marco Neves RE/MAX',
