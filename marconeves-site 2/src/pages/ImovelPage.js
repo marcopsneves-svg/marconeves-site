@@ -233,17 +233,24 @@ Inclui garagem box fechada para 1 carro, elevador no prédio e zona de arrumos. 
   't3-benavente-historica': {
     titulo: 'Moradia T3 no Centro Histórico de Benavente',
     subtitulo: 'Terraço · Sala com lareira · Centro Histórico · Benavente',
-    preco: '295 000 €',
-    tipo: 'T3', quartos: 3, wc: 2, area: '97 m²',
+    preco: '290 000 €',
+    precoAnterior: '295 000 €',
+    precoNota: 'Negociável',
+    tipo: 'T3', quartos: 3, wc: 2,
+    rotuloArea: 'Área licenciada', area: '97 m²', areaNaoLicenciada: '53 m²', areaTotal: '150 m²',
     piso: 'Moradia 2 Pisos', elevador: false, estacionamento: 'Não', ano: null, energia: 'E',
     ref: '121981481-15',
     zona: 'Centro Histórico, Benavente',
     destaque: 'Terraço · Sala com lareira · Suite · A10 a 6 min · Aeroporto a 38 min',
     descricao: `Uma moradia com carácter, localizada no centro histórico de Benavente, a menos de 400 m do Pelourinho.
 
-Dois pisos, 97 m², 3 quartos (um deles em suite), sala com lareira, cozinha equipada, 2 casas de banho e um terraço para os dias longos de verão.
+Dois pisos, 3 quartos (um deles em suite), sala com lareira, cozinha equipada, 2 casas de banho e um terraço para os dias longos de verão.
 
 A casa dispõe de dois acessos independentes: entrada direta pela rua e uma segunda entrada pela cozinha — uma característica típica do casario histórico português.
+
+São 150 m² no total: 97 m² licenciados e 53 m² de área construída que não consta da licença. Na visita mostro-lhe a documentação e explico-lhe, sem rodeios, o que isso significa na compra e no crédito habitação.
+
+Preço revisto para 290 000 €, negociável. O proprietário está disponível para analisar propostas.
 
 A 6 minutos da A10, quem aqui vive chega a Lisboa (Gare do Oriente) em 41 minutos e ao Aeroporto Humberto Delgado em 38 minutos, de carro e sem trânsito. Lisboa está mais perto do que parece.
 
@@ -258,9 +265,11 @@ Qualidade de vida real. Sem abrir mão da cidade.`,
       'Terraço',
       '2 entradas independentes',
       'Moradia de 2 pisos',
+      '150 m² no total (97 m² licenciados)',
       'Centro histórico de Benavente',
       'A10 a 6 minutos',
       'Aeroporto de Lisboa a 38 min',
+      'Preço negociável',
     ],
     remax: 'https://www.remax.pt',
     // fotos originais, sem edição com IA (o número da porta está desfocado; na sala, um cartão tapa as fotos de família)
@@ -468,6 +477,7 @@ export default function ImovelPage() {
             <div className="imovel-preco-hero">
               {im.precoAnterior && <span className="preco-riscado">{im.precoAnterior}</span>}
               <span className="preco-grande">{im.preco}</span>
+              {im.precoNota && <span className="preco-nota">{im.precoNota}</span>}
               <span className="preco-ref">Ref. {im.ref}</span>
             </div>
           </div>
@@ -517,7 +527,8 @@ export default function ImovelPage() {
               <h3>Ficha técnica</h3>
               <dl>
                 <div className="ficha-linha"><dt>Tipologia</dt><dd>{im.tipo}</dd></div>
-                <div className="ficha-linha"><dt>Área</dt><dd>{im.area}</dd></div>
+                <div className="ficha-linha"><dt>{im.rotuloArea || 'Área'}</dt><dd>{im.area}</dd></div>
+                {im.areaNaoLicenciada && <div className="ficha-linha"><dt>Área não licenciada</dt><dd>{im.areaNaoLicenciada}</dd></div>}
                 {im.areaUtil && <div className="ficha-linha"><dt>Área útil</dt><dd>{im.areaUtil}</dd></div>}
                 {im.areaTotal && <div className="ficha-linha"><dt>Área total</dt><dd>{im.areaTotal}</dd></div>}
                 {im.areaArrecadacao && <div className="ficha-linha"><dt>Arrecadação</dt><dd>{im.areaArrecadacao}</dd></div>}
