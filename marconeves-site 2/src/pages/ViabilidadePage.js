@@ -1,9 +1,17 @@
 import React from 'react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
-import ViabilidadeForm from '../components/ViabilidadeForm';
-import { IconMensagem, IconTelefone } from '../components/Icons';
+import { IconMensagem, IconTelefone, IconSeta, IconCheck } from '../components/Icons';
 import './ViabilidadePage.css';
+
+// O pedido de viabilidade passou a ser feito no espaço de crédito habitação do Marco
+// (Marco Neves · Habitação), onde o cliente acompanha depois todas as fases do processo.
+const PEDIDO_URL = 'https://marconeves-hubfinal.vercel.app/habitacao.html?origem=site';
+
+function marcarInicio() {
+  if (window.gtag) window.gtag('event', 'inicio_viabilidade', { event_category: 'formulario', event_label: 'viabilidade_credito' });
+  if (window.fbq) window.fbq('trackCustom', 'InicioViabilidade');
+}
 
 const PASSOS = [
   { n: '01', t: 'Preenche o formulário', d: 'Rendimento, entrada disponível e situação bancária atual. Menos de 3 minutos.' },
@@ -65,7 +73,26 @@ export default function ViabilidadePage() {
           </div>
 
           <div className="viabilidade-form-col">
-            <ViabilidadeForm />
+            <div className="viab-cta">
+              <h2>Faça o pedido em 3 minutos</h2>
+              <p className="viab-cta-sub">
+                Rendimentos, poupanças e a casa que procura. Respondo com quanto pode pedir,
+                com que prestação e o que falta preparar.
+              </p>
+              <ul className="viab-cta-lista">
+                <li><IconCheck size={18} /> Sem documentos nesta fase</li>
+                <li><IconCheck size={18} /> Gratuito e sem compromisso</li>
+                <li><IconCheck size={18} /> Resposta em 24 horas</li>
+              </ul>
+              <a href={PEDIDO_URL} className="mn-btn mn-btn-primario viab-cta-btn" onClick={marcarInicio}>
+                Fazer o pedido
+                <IconSeta size={18} />
+              </a>
+              <p className="viab-cta-nota">
+                O pedido abre no meu espaço de crédito habitação, Marco Neves · Habitação,
+                onde depois acompanha cada passo até à escritura.
+              </p>
+            </div>
           </div>
         </div>
       </div>
