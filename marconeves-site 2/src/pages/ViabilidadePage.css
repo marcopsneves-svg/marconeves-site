@@ -30,7 +30,19 @@
 .viabilidade-contacto-direto p { font-size: 15px; color: var(--mn-texto-2); margin-bottom: 12px; }
 .vcd-botoes { display: flex; flex-wrap: wrap; gap: 8px; }
 
-.viabilidade-form-col .lead-form-wrapper { max-width: none; }
+.viab-cta {
+  background: var(--mn-cartao);
+  border: 1px solid var(--mn-linha);
+  border-radius: 16px;
+  padding: 40px;
+}
+.viab-cta h2 { font-size: 28px; line-height: 1.2; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 8px; }
+.viab-cta-sub { font-size: 15px; line-height: 24px; color: var(--mn-texto-2); margin-bottom: 24px; }
+.viab-cta-lista { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+.viab-cta-lista li { display: flex; align-items: center; gap: 10px; font-size: 15px; color: var(--mn-texto); }
+.viab-cta-lista svg { color: var(--mn-positivo); flex: 0 0 auto; }
+.viab-cta-btn { width: 100%; justify-content: center; }
+.viab-cta-nota { font-size: 13px; line-height: 20px; color: var(--mn-texto-3); margin-top: 16px; }
 
 @media (max-width: 960px) {
   .viabilidade-body { padding: 48px 0 64px; }
@@ -38,4 +50,5 @@
 }
 @media (max-width: 640px) {
   .vcd-botoes .mn-btn { width: 100%; }
+  .viab-cta { padding: 28px 22px; }
 }
